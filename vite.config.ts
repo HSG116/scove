@@ -6,7 +6,7 @@ import react from '@vitejs/plugin-react';
 // دومين المعاينة داخل index.html و sitemap.xml. يُستبدل وقت البناء بالدومين
 // المنشور فعلياً: لو بقي مكتوب يدوياً ودُار المشروع على دومين آخر، تُطلب
 // og:image من عنوان لا يملك الصورة وترجع 404 فتظهر البانر مكسورة في ديسكورد.
-const PLACEHOLDER_ORIGIN = 'https://ab2dy.vercel.app';
+const PLACEHOLDER_ORIGIN = 'https://scove.vercel.app';
 
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, '.', '');
@@ -132,11 +132,83 @@ export default defineConfig(({ mode }) => {
               }
               return;
             }
+            if (req.url && (req.url === '/api/x' || req.url.startsWith('/api/x?'))) {
+              // ---- /api/x : بروفايل X (تويتر) محلياً (مرآة api/x.ts) ----
+              const url = new URL(req.url, `http://${req.headers.host || 'localhost'}`);
+              const handle = (url.searchParams.get('handle') || 'SCOVE_').replace(/^@/, '').replace(/[^A-Za-z0-9_]/g, '') || 'SCOVE_';
+              try {
+                const getJ = async (u: string, timeoutMs = 5000): Promise<any | null> => {
+                  const controller = new AbortController();
+                  const timer = setTimeout(() => controller.abort(), timeoutMs);
+                  try {
+                    const r = await fetch(u, {
+                      headers: { Accept: 'application/json', 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36' },
+                      signal: controller.signal,
+                    });
+                    if (!r.ok) return null;
+                    return await r.json();
+                  } catch { return null; }
+                  finally { clearTimeout(timer); }
+                };
+                let u: any = null;
+                for (let round = 0; round < 3 && !u; round++) {
+                  for (const src of [
+                    `https://api.fxtwitter.com/2/profile/${handle}`,
+                    `https://api.fxtwitter.com/${handle}`,
+                  ]) {
+                    const j = await getJ(src, 5000);
+                    if (j?.user) { u = j.user; break; }
+                  }
+                }
+                if (!u) {
+                  const j = await getJ(`https://cdn.syndication.twimg.com/widgets/followbutton/info.json?screen_names=${handle}`, 6000);
+                  if (Array.isArray(j) && j[0]) {
+                    const s = j[0];
+                    u = { name: s.name, screen_name: s.screen_name, description: s.description, location: s.location, joined: s.created_at, followers: s.followers_count, following: s.friends_count, tweets: s.statuses_count, avatar_url: s.profile_image_url_https, verified: s.verified };
+                  }
+                }
+                if (!u) {
+                  res.statusCode = 502;
+                  res.end(JSON.stringify({ error: 'profile unavailable' }));
+                  return;
+                }
+                const avatar = String(u.avatar_url || u.avatar || '').replace('_normal.', '_400x400.');
+                const bannerRaw = u.banner_url || u.banner || '';
+                const bannerUrl = bannerRaw ? (/\/\d+x\d+$/.test(bannerRaw) ? bannerRaw : `${bannerRaw}/1500x500`) : '';
+                const websiteRaw = u.website?.display_url || u.website?.url || (typeof u.website === 'string' ? u.website : '');
+                res.setHeader('Content-Type', 'application/json');
+                res.setHeader('Cache-Control', 's-maxage=120, stale-while-revalidate=600');
+                res.statusCode = 200;
+                res.end(JSON.stringify({
+                  profile: {
+                    name: u.name || handle,
+                    screen_name: u.screen_name || handle,
+                    description: u.description || '',
+                    location: u.location || '',
+                    joined: String(u.joined ?? u.joined_at ?? ''),
+                    followers: Number(u.followers ?? u.followers_count) || 0,
+                    following: Number(u.following ?? u.friends ?? u.friends_count) || 0,
+                    tweets: Number(u.tweets ?? u.statuses ?? u.statuses_count) || 0,
+                    likes: Number(u.likes) || 0,
+                    avatar_url: avatar,
+                    banner_url: bannerUrl,
+                    website: websiteRaw,
+                    website_url: u.website?.url || (typeof u.website === 'string' ? u.website : ''),
+                    verified: Boolean(u.verification?.verified ?? u.verified ?? false),
+                  },
+                  updatedAt: new Date().toISOString(),
+                }));
+              } catch (err: any) {
+                res.statusCode = 502;
+                res.end(JSON.stringify({ error: err?.message || 'failed' }));
+              }
+              return;
+            }
             if (req.url && req.url.startsWith('/api/social')) {
               // ---- /api/social : عدّادات التواصل الحية محلياً (مرآة api/social.ts) ----
               const url = new URL(req.url, `http://${req.headers.host || 'localhost'}`);
               const platform = (url.searchParams.get('platform') || '').toLowerCase();
-              const HANDLES: Record<string, string> = { tiktok: 's2c', instagram: 'xAb2dy', twitter: 'xAb2dy', snapchat: 'xAb2dy', youtube: 'UCD7EpD4o6bw24c5o5vu4hGQ' };
+              const HANDLES: Record<string, string> = { tiktok: 'scove1', instagram: 'SCOVE_', twitter: 'SCOVE_', snapchat: 'SCOVE_', youtube: '', twitch: 'SCOVE1', whatsapp: '0029VbEYy2F1SWsu56zjJq1U' };
               const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36';
               const parseCompact = (input: any): number | null => {
                 if (typeof input === 'number' && Number.isFinite(input)) return Math.round(input);
@@ -178,7 +250,7 @@ export default defineConfig(({ mode }) => {
               try {
                 if (!HANDLES[platform]) {
                   res.statusCode = 400;
-                  res.end(JSON.stringify({ error: 'Use ?platform=tiktok|instagram|youtube|twitter|snapchat' }));
+                  res.end(JSON.stringify({ error: 'Use ?platform=tiktok|instagram|youtube|twitter|snapchat|twitch|whatsapp' }));
                   return;
                 }
                 let result: { count: number; source: string };
@@ -269,6 +341,39 @@ export default defineConfig(({ mode }) => {
                       return { count: n, source: 'syndication' };
                     },
                   ]);
+                } else if (platform === 'twitch') {
+                  result = await tryFirst([
+                    async () => {
+                      const controller = new AbortController();
+                      const timer = setTimeout(() => controller.abort(), 9000);
+                      try {
+                        const r = await fetch('https://gql.twitch.tv/gql', {
+                          method: 'POST',
+                          headers: { 'Client-ID': 'kimne78kx3ncx6brgo4mv6wki5h1ko', 'Content-Type': 'application/json', 'User-Agent': UA },
+                          body: JSON.stringify({
+                            query: 'query($login:String!){user(login:$login){followers{totalCount}}}',
+                            variables: { login: HANDLES.twitch.toLowerCase() },
+                          }),
+                          signal: controller.signal,
+                        });
+                        if (!r.ok) throw new Error(`HTTP ${r.status}`);
+                        const d: any = await r.json();
+                        const n = parseCompact(d?.data?.user?.followers?.totalCount);
+                        if (!n) throw new Error('empty');
+                        return { count: n, source: 'twitch-gql' };
+                      } finally { clearTimeout(timer); }
+                    },
+                  ]);
+                } else if (platform === 'whatsapp') {
+                  result = await tryFirst([
+                    async () => {
+                      const html = await tget(`https://www.whatsapp.com/channel/${HANDLES.whatsapp}`, 10000);
+                      const m = html.match(/Channel\s*(?:&#x2022;|•)\s*([\d.,]+\s*[KMB]?)\s*followers/i) || html.match(/([\d.,]+\s*[KMB]?)\s*followers/i);
+                      const n = m ? parseCompact(m[1]) : null;
+                      if (!n) throw new Error('empty');
+                      return { count: n, source: 'channel_page' };
+                    },
+                  ]);
                 } else if (platform === 'snapchat') {
                   result = await tryFirst([
                     async () => {
@@ -320,7 +425,7 @@ export default defineConfig(({ mode }) => {
                 res.statusCode = 200;
                 const extra: Record<string, any> = {};
                 if (platform === 'youtube') {
-                  // verified UC id for @xAb2dy + latest upload via RSS (server-side, no CORS)
+                  // verified UC id + latest upload via RSS (server-side, no CORS)
                   const ytId: string | null = HANDLES.youtube.startsWith('UC') ? HANDLES.youtube : null;
                   if (ytId) {
                     extra.channelId = ytId;

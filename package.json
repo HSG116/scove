@@ -1,7 +1,7 @@
 {
-  "name": "ab2dy-hub",
-  "description": "Official Stream Hub for Ab2dy — real-time stats, live stream, community and supporter boards.",
-  "author": "Ab2dy",
+  "name": "scove-hub",
+  "description": "Official Stream Hub for SCOVE (Abdulrahman) — real-time stats, live stream, community and supporter boards.",
+  "author": "SCOVE",
   "private": true,
   "version": "0.0.0",
   "type": "module",

@@ -3,8 +3,8 @@
 //   2) Direct client fetch (CORS-open sources only)
 //   3) Static fallback (neutral until live numbers land)
 //
-// Ab2dy handles:
-//   TikTok @s2c | X @xAb2dy | Discord migo
+// SCOVE handles:
+//   Kick: scove1 | X: @SCOVE_ | Discord: scov (1559034318477721651)
 
 export interface SocialMediaStats {
   instagram?: number;
@@ -12,22 +12,20 @@ export interface SocialMediaStats {
   twitter?: number;
   youtube?: number;
   snapchat?: number;
+  twitch?: number;
+  whatsapp?: number;
 }
 
 export const FALLBACK = {
   instagram: 0,
-  tiktok: 27300, // fixed fallback: always 27.3K when live API fails
-  twitter: 26700, // verified live (@xAb2dy, Oct 2026)
+  tiktok: 0,
+  twitter: 0,
   youtube: 0,
+  twitch: 0,
+  whatsapp: 0,
 };
 
-/** Owner-verified Instagram count — shown when the live API reads stale/wrong data. */
-export const VERIFIED_INSTAGRAM = 10500;
-
-/** Owner-verified TikTok count — shown when the live API reads stale/wrong data. */
-export const VERIFIED_TIKTOK = 27300;
-
-const CACHE_KEY = 'ab2dy_social_cache_v1';
+const CACHE_KEY = 'scove_social_cache_v2';
 export const SOCIAL_TTL_MS = 5 * 60 * 1000;
 
 async function fetchJson(url: string, timeoutMs = 9000): Promise<any> {
@@ -43,7 +41,7 @@ async function fetchJson(url: string, timeoutMs = 9000): Promise<any> {
 }
 
 /** Layer 1 — our server API (works in dev + prod, no CORS issues). */
-async function viaServerApi(platform: 'tiktok' | 'instagram' | 'twitter' | 'youtube' | 'snapchat'): Promise<number | null> {
+async function viaServerApi(platform: 'tiktok' | 'instagram' | 'twitter' | 'youtube' | 'snapchat' | 'twitch' | 'whatsapp'): Promise<number | null> {
   try {
     const j = await fetchJson(`/api/social?platform=${platform}`);
     return typeof j?.count === 'number' && j.count > 0 ? j.count : null;
@@ -82,7 +80,7 @@ function num(v: unknown): number | null {
   return null;
 }
 
-export async function getInstagramFollowers(username = 'xAb2dy'): Promise<number> {
+export async function getInstagramFollowers(username = 'SCOVE_'): Promise<number> {
   const via = await viaServerApi('instagram');
   // Live only when sane — the endpoint sometimes reads a stale/empty profile
   if (via && via >= 1000) return via;
@@ -101,7 +99,7 @@ export async function getSnapchatFollowers(): Promise<number> {
   return (await viaServerApi('snapchat')) ?? 0;
 }
 
-export async function getTikTokFollowers(username = 's2c'): Promise<number> {
+export async function getTikTokFollowers(username = 'scove1'): Promise<number> {
   const via = await viaServerApi('tiktok');
   // Live only when sane — otherwise fall back to the owner-verified number
   if (via && via >= 1000) return via;
@@ -149,7 +147,7 @@ export async function getTikTokFollowers(username = 's2c'): Promise<number> {
   return FALLBACK.tiktok;
 }
 
-export async function getTwitterFollowers(username = 'xAb2dy'): Promise<number> {
+export async function getTwitterFollowers(username = 'SCOVE_'): Promise<number> {
   const via = await viaServerApi('twitter');
   if (via) return via;
   // Layer 2 — FixTweet API (usually CORS-open)
@@ -161,7 +159,8 @@ export async function getTwitterFollowers(username = 'xAb2dy'): Promise<number> 
   return FALLBACK.twitter;
 }
 
-export async function getYouTubeSubscribers(channelId = 'UCR3C2TWZ5EJ99zXP24oRfBQ'): Promise<number> {
+export async function getYouTubeSubscribers(channelId = ''): Promise<number> {
+  if (!channelId) return (await viaServerApi('youtube')) ?? FALLBACK.youtube;
   // Layer 1 — Mixerno direct for the configured channel id
   try {
     const d = await fetchJson(`https://mixerno.space/api/youtube-channel-counter/user/${channelId}`);
@@ -175,14 +174,51 @@ export async function getYouTubeSubscribers(channelId = 'UCR3C2TWZ5EJ99zXP24oRfB
   return FALLBACK.youtube;
 }
 
+export async function getTwitchFollowers(username = 'SCOVE1'): Promise<number> {
+  const via = await viaServerApi('twitch');
+  if (via) return via;
+  // Direct Twitch GQL fallback (works if the browser is allowed by CORS)
+  try {
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 9000);
+    try {
+      const res = await fetch('https://gql.twitch.tv/gql', {
+        method: 'POST',
+        headers: {
+          'Client-ID': 'kimne78kx3ncx6brgo4mv6wki5h1ko',
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          query: 'query($login:String!){user(login:$login){followers{totalCount}}}',
+          variables: { login: username.toLowerCase() },
+        }),
+        signal: controller.signal,
+      });
+      if (res.ok) {
+        const d = await res.json();
+        const n = num(d?.data?.user?.followers?.totalCount);
+        if (n) return n;
+      }
+    } finally {
+      clearTimeout(timeout);
+    }
+  } catch {}
+  return FALLBACK.twitch;
+}
+
+export async function getWhatsAppFollowers(): Promise<number> {
+  const via = await viaServerApi('whatsapp');
+  if (via) return via;
+  return FALLBACK.whatsapp;
+}
+
 export async function getAllSocialMediaStats(): Promise<SocialMediaStats> {
-  const [tiktok, twitter, youtube, snapchat] = await Promise.all([
-    getTikTokFollowers('s2c'),
-    getTwitterFollowers('xAb2dy'),
-    getYouTubeSubscribers(),
-    getSnapchatFollowers(),
+  const [twitter, twitch, whatsapp] = await Promise.all([
+    getTwitterFollowers('SCOVE_'),
+    getTwitchFollowers('SCOVE1'),
+    getWhatsAppFollowers(),
   ]);
-  const stats = { tiktok, twitter, youtube, snapchat };
+  const stats: SocialMediaStats = { twitter, twitch, whatsapp };
   try {
     localStorage.setItem(CACHE_KEY, JSON.stringify({ at: Date.now(), stats }));
   } catch {}

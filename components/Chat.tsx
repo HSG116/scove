@@ -4,99 +4,131 @@ import { chatService } from '../services/chatService';
 
 interface ChatWidgetProps {
   lang: Language;
-  isDemo?: boolean;
+  channelSlug?: string;
 }
 
-// --- Icons for Badges ---
+// --- Badges (Crimson Cyber-HUD) ---
 const OwnerBadge = () => (
-  <div className="flex items-center justify-center w-4 h-4 rounded bg-[#5BE817] text-[#030603] shrink-0 shadow-[0_0_10px_rgba(91,232,23,0.4)]" title="Broadcaster">
+  <div className="flex items-center justify-center w-4 h-4 rounded bg-[#FF1E42] text-white shrink-0 shadow-[0_0_10px_rgba(255,30,66,0.55)]" title="Broadcaster">
     <svg viewBox="0 0 24 24" fill="currentColor" className="w-3 h-3">
       <path d="M5 19h14v2H5v-2zm7-13l3.5 7h-7L12 6zM6 17h12l-3-6H9l-3 6z" />
-      <path d="M12 2L2 19h20L12 2zm0 3.5L18.5 17H5.5L12 5.5z" />
     </svg>
   </div>
 );
 
 const ModBadge = () => (
-  <div className="flex items-center justify-center w-4 h-4 rounded bg-[#5BE817]/80 text-[#030603] shrink-0 shadow-[0_0_8px_rgba(91,232,23,0.4)]" title="Moderator">
+  <div className="flex items-center justify-center w-4 h-4 rounded bg-[#53FC18]/90 text-black shrink-0 shadow-[0_0_8px_rgba(83,252,24,0.45)]" title="Moderator">
     <svg viewBox="0 0 24 24" fill="currentColor" className="w-3 h-3">
-      <path d="M18.828 2.343a3.001 3.001 0 00-4.243 0l-5.071 5.071-3.657-3.657a1 1 0 00-1.414 0l-1.414 1.414a1 1 0 000 1.414l3.657 3.657-5.071 5.071a1 1 0 000 1.414l2.828 2.828a1 1 0 001.414 0l5.071-5.071 3.657 3.657a1 1 0 001.414 0l1.414-1.414a1 1 0 000-1.414l-3.657-3.657 5.071-5.071a3.001 3.001 0 000-4.243zm-2.829 2.829a1 1 0 111.414-1.414 1 1 0 01-1.414 1.414z" />
+      <path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3z" />
     </svg>
   </div>
 );
 
 const VipBadge = () => (
-  <div className="flex items-center justify-center w-4 h-4 rounded bg-[#F542A8] text-white shrink-0 shadow-[0_0_8px_rgba(245,66,168,0.4)]" title="VIP">
+  <div className="flex items-center justify-center w-4 h-4 rounded bg-[#FF6B81] text-white shrink-0 shadow-[0_0_8px_rgba(255,107,129,0.5)]" title="VIP">
     <svg viewBox="0 0 24 24" fill="currentColor" className="w-3 h-3">
       <path d="M12 2L2 9l10 13 10-13-10-7z" />
     </svg>
   </div>
 );
 
-const INITIAL_MESSAGES: ChatMessage[] = [];
-
-export const ChatWidget: React.FC<ChatWidgetProps> = ({ lang, isDemo }) => {
-  const [messages, setMessages] = useState<ChatMessage[]>(INITIAL_MESSAGES);
+export const ChatWidget: React.FC<ChatWidgetProps> = ({ lang, channelSlug = 'scove1' }) => {
+  const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [isConnected, setIsConnected] = useState(false);
   const [connectionError, setConnectionError] = useState(false);
   const [statusText, setStatusText] = useState('');
+  const [autoScroll, setAutoScroll] = useState(true);
+  const autoScrollRef = useRef(true);
   const chatContainerRef = useRef<HTMLDivElement>(null);
 
   const t = {
-    title: lang === 'en' ? 'Live Chat' : 'شات البث',
-    connecting: lang === 'en' ? 'Connecting...' : 'جارِ الاتصال...',
-    connected: lang === 'en' ? 'Live' : 'متصل',
+    title: lang === 'en' ? 'Live Chat' : 'شات البث المباشر',
+    connecting: lang === 'en' ? 'Connecting...' : 'جارِ الاتصال بالشات...',
+    connected: lang === 'en' ? 'Live' : 'متصل مباشر',
     error: lang === 'en' ? 'Connection Issue' : 'مشكلة اتصال',
-    retry: lang === 'en' ? 'Retry' : 'إعادة المحاولة'
+    retry: lang === 'en' ? 'Retry' : 'إعادة المحاولة',
+    waiting: lang === 'en' ? 'Waiting for live messages...' : 'بانتظار رسائل المشاهدين...',
+    joinChat: lang === 'en' ? 'Send a message on Kick' : 'أرسل رسالة عبر كيك',
+    jumpBottom: lang === 'en' ? 'New messages ↓' : 'رسائل جديدة ↓',
   };
 
   useEffect(() => {
-    // 1. Listen for new messages
+    setMessages([]);
     const unbindMessage = chatService.onMessage((msg) => {
       setMessages(prev => {
-        const newArr = [...prev, msg];
-        return newArr.slice(-75);
+        if (prev.some(m => m.id === msg.id)) return prev;
+        return [...prev, msg].slice(-80);
       });
     });
 
-    // 2. Listen for deleted messages
     const unbindDelete = chatService.onDeleteMessage((msgId) => {
       setMessages(prev => prev.filter(m => m.id !== msgId));
     });
 
-    // 3. Listen for status changes
     const unbindStatus = chatService.onStatusChange((connected, error, details) => {
       setIsConnected(connected);
-      setConnectionError(error);
+      setConnectionError(!!error);
       setStatusText(details || '');
     });
 
-    // 4. Connect to Ab2dy channel
-    chatService.connect('ab2dy');
+    chatService.connect(channelSlug);
 
-    // 5. Cleanup
     return () => {
       unbindMessage();
       unbindDelete();
       unbindStatus();
       chatService.disconnect();
     };
-  }, []);
+  }, [channelSlug]);
 
-  // Auto-scroll logic
+  const isNearBottom = (el: HTMLDivElement) =>
+    el.scrollHeight - el.scrollTop - el.clientHeight < 90;
+
+  const pinToBottom = () => {
+    const el = chatContainerRef.current;
+    if (!el || !autoScrollRef.current) return;
+    el.scrollTop = el.scrollHeight;
+  };
+
+  const handleScroll = () => {
+    const el = chatContainerRef.current;
+    if (!el) return;
+    const nearBottom = isNearBottom(el);
+    autoScrollRef.current = nearBottom;
+    setAutoScroll(nearBottom);
+  };
+
+  // Keep the newest message in view on new messages, emotes loading, and resizes.
   useEffect(() => {
-    if (chatContainerRef.current) {
-      const { scrollHeight, clientHeight, scrollTop } = chatContainerRef.current;
-      const isNearBottom = scrollHeight - scrollTop - clientHeight < 150;
+    let raf = 0;
+    const schedule = () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(pinToBottom);
+    };
+    schedule();
+    const el = chatContainerRef.current;
+    const observer = typeof ResizeObserver !== 'undefined' && el ? new ResizeObserver(schedule) : null;
+    if (el && observer) observer.observe(el);
+    return () => {
+      cancelAnimationFrame(raf);
+      observer?.disconnect();
+    };
+  }, [messages, autoScroll]);
 
-      if (isNearBottom || messages.length <= 5) {
-        chatContainerRef.current.scrollTo({
-          top: scrollHeight,
-          behavior: 'auto'
-        });
-      }
-    }
-  }, [messages]);
+  // When the user is at the bottom and an emote image finishes loading, scroll again.
+  const handleContentLoad = () => {
+    if (autoScrollRef.current) pinToBottom();
+  };
+
+  const scrollToBottom = () => {
+    autoScrollRef.current = true;
+    setAutoScroll(true);
+    requestAnimationFrame(() => {
+      const el = chatContainerRef.current;
+      if (!el) return;
+      el.scrollTo({ top: el.scrollHeight, behavior: 'smooth' });
+    });
+  };
 
   const getBadge = (role: string) => {
     switch (role) {
@@ -109,37 +141,31 @@ export const ChatWidget: React.FC<ChatWidgetProps> = ({ lang, isDemo }) => {
 
   const renderMessage = (content: string) => {
     if (!content) return null;
-
-    // Regex to match Kick emotes: [emote:ID:NAME]
     const emoteRegex = /\[emote:(\d+):([\w\s\-]+)\]/gi;
-    const parts = [];
+    const parts: React.ReactNode[] = [];
     let lastIndex = 0;
     let match;
 
     while ((match = emoteRegex.exec(content)) !== null) {
-      // Add text before the emote
       if (match.index > lastIndex) {
         parts.push(content.substring(lastIndex, match.index));
       }
-
       const emoteId = match[1];
       const emoteName = match[2];
-      const emoteUrl = `https://files.kick.com/emotes/${emoteId}/fullsize`;
-
       parts.push(
         <img
           key={`${match.index}-${emoteId}`}
-          src={emoteUrl}
+          src={`https://files.kick.com/emotes/${emoteId}/fullsize`}
           alt={emoteName}
           title={emoteName}
-          className="inline-block w-8 h-8 md:w-10 md:h-10 mx-0.5 align-middle object-contain hover:scale-125 transition-transform"
+          className="inline-block w-6 h-6 md:w-7 md:h-7 mx-0.5 align-middle object-contain hover:scale-125 transition-transform"
+          loading="lazy"
+          onLoad={handleContentLoad}
         />
       );
-
       lastIndex = emoteRegex.lastIndex;
     }
 
-    // Add remaining text
     if (lastIndex < content.length) {
       parts.push(content.substring(lastIndex));
     }
@@ -148,84 +174,114 @@ export const ChatWidget: React.FC<ChatWidgetProps> = ({ lang, isDemo }) => {
   };
 
   return (
-    <div className="flex flex-col h-full max-h-full min-h-0 w-full bg-[#0b0e0f]/80 backdrop-blur-2xl rounded-3xl overflow-hidden border border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.5)] relative ring-1 ring-white/5 isolate group">
+    <div className="flex flex-col h-full max-h-full min-h-0 w-full bg-[#08080c]/95 backdrop-blur-2xl rounded-2xl overflow-hidden border border-[#FF1E42]/25 shadow-[0_8px_32px_rgba(0,0,0,0.65)] relative isolate group">
+      {/* Ambient crimson glow */}
+      <div className="absolute -top-10 -end-10 w-36 h-36 bg-[#FF1E42]/12 rounded-full blur-3xl -z-10 pointer-events-none" />
+      <div className="absolute top-0 inset-x-0 h-[1.5px] bg-gradient-to-l from-transparent via-[#FF1E42]/70 to-transparent pointer-events-none" />
 
-      {/* Decorative Glow */}
-      <div className="absolute top-0 right-0 w-32 h-32 bg-kick/5 rounded-full blur-3xl -z-10 group-hover:bg-kick/10 transition-colors duration-500"></div>
-
-      {/* --- Header --- */}
-      <div className="h-14 shrink-0 bg-white/5 border-b border-white/5 flex items-center justify-between px-5 z-20 shadow-lg backdrop-blur-md">
-        <div className="flex items-center gap-3">
-          <div className={`flex items-center justify-center w-8 h-8 rounded-lg bg-black/20 border border-white/5 transition-colors duration-500 ${isConnected ? 'text-[#5BE817]' : connectionError ? 'text-red-500' : 'text-white/50'}`}>
-            <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+      {/* Header */}
+      <div className="h-14 shrink-0 bg-black/60 border-b border-white/[0.08] flex items-center justify-between px-4 z-20 backdrop-blur-md">
+        <div className="flex items-center gap-2.5 min-w-0">
+          <div className={`flex items-center justify-center w-8 h-8 rounded-xl bg-[#FF1E42]/12 border border-[#FF1E42]/30 transition-colors duration-500 shrink-0 ${isConnected ? 'text-[#53FC18]' : connectionError ? 'text-[#FF1E42]' : 'text-white/60'}`}>
+            <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+              <path strokeLinecap="round" strokeLinejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
             </svg>
           </div>
-          <div className="flex flex-col">
-            <span className={`text-white font-bold tracking-wide text-sm uppercase ${lang === 'ar' ? 'font-arabic' : ''}`}>{t.title}</span>
+          <div className="flex flex-col min-w-0">
+            <span className="text-white font-black tracking-wide text-xs sm:text-sm truncate">{t.title}</span>
             <div className="flex items-center gap-1.5">
-              <span className={`w-1.5 h-1.5 rounded-full ${isConnected ? 'bg-[#5BE817] shadow-[0_0_8px_#5BE817]' : connectionError ? 'bg-red-500' : 'bg-yellow-500 animate-pulse'}`}></span>
-              <span className="text-[10px] text-white/40 font-mono uppercase">
+              <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${isConnected ? 'bg-[#53FC18] shadow-[0_0_8px_#53FC18] animate-pulse' : connectionError ? 'bg-[#FF1E42]' : 'bg-[#FF6B81] animate-pulse'}`} />
+              <span className="text-[10px] text-white/50 font-bold truncate" dir="auto">
                 {isConnected ? t.connected : connectionError ? t.error : (statusText || t.connecting)}
               </span>
             </div>
           </div>
         </div>
 
-        {/* Retry Button */}
-        {connectionError && (
-          <button
-            onClick={() => chatService.connect('ab2dy')}
-            className="p-1.5 rounded-md bg-white/5 hover:bg-white/10 text-white/60 hover:text-white transition-colors text-xs flex items-center gap-1"
-            title={t.retry}
-          >
-            <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
-            </svg>
-            <span className="hidden md:inline">{t.retry}</span>
-          </button>
+        <div className="flex items-center gap-2 shrink-0">
+          <span className="text-[10px] font-black px-2 py-1 rounded-lg bg-white/[0.05] border border-white/10 text-[#FF6B81]" dir="ltr">@{channelSlug}</span>
+          {connectionError && (
+            <button
+              type="button"
+              onClick={() => chatService.connect(channelSlug)}
+              className="p-1.5 rounded-lg bg-[#FF1E42]/15 hover:bg-[#FF1E42] text-[#FF6B81] hover:text-white border border-[#FF1E42]/30 transition-colors text-xs flex items-center gap-1"
+              title={t.retry}
+            >
+              <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.2}>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+              </svg>
+            </button>
+          )}
+        </div>
+      </div>
+
+      {/* Chat Messages */}
+      <div
+        ref={chatContainerRef}
+        onScroll={handleScroll}
+        onLoad={handleContentLoad}
+        className="flex-1 min-h-0 overflow-y-auto overscroll-contain p-3.5 space-y-1.5 scrollbar-hide bg-gradient-to-b from-[#08080c] via-[#0a080d] to-[#08080c] relative"
+      >
+        {messages.length === 0 ? (
+          <div className="h-full flex flex-col items-center justify-center text-center px-4 py-8">
+            <div className="w-12 h-12 rounded-2xl bg-[#FF1E42]/10 border border-[#FF1E42]/25 flex items-center justify-center mb-3 text-[#FF6B81] animate-pulse">
+              <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+              </svg>
+            </div>
+            <p className="text-xs font-bold text-white/50">{t.waiting}</p>
+          </div>
+        ) : (
+          messages.map((msg) => (
+            <div
+              key={msg.id}
+              className="group/msg flex items-start gap-2 py-1.5 px-2.5 rounded-xl bg-white/[0.02] hover:bg-[#FF1E42]/[0.07] border border-transparent hover:border-[#FF1E42]/20 transition-all duration-200 animate-fade-in-up"
+            >
+              {(msg.role === 'owner' || msg.role === 'moderator' || msg.role === 'vip') && (
+                <div className="mt-1 shrink-0">{getBadge(msg.role)}</div>
+              )}
+              <div className="flex flex-wrap items-baseline gap-x-1.5 text-[12.5px] md:text-[13px] leading-relaxed break-words min-w-0 w-full">
+                <span
+                  className="font-black shrink-0 drop-shadow-sm"
+                  style={{ color: msg.user.color || '#FF6B81' }}
+                  dir="auto"
+                >
+                  {msg.user.username}:
+                </span>
+                <span className="text-white/85 font-medium group-hover/msg:text-white transition-colors inline-flex flex-wrap items-center gap-x-1" dir="auto">
+                  {renderMessage(msg.content)}
+                </span>
+              </div>
+            </div>
+          ))
         )}
       </div>
 
-      {/* --- Chat List --- */}
-      <div
-        ref={chatContainerRef}
-        className="flex-1 min-h-0 overflow-y-auto overscroll-contain p-4 space-y-1.5 scrollbar-hide bg-gradient-to-b from-[#0b0e0f]/50 to-transparent"
-      >
-        <div className="sticky top-0 h-8 bg-gradient-to-b from-[#0b0e0f] to-transparent z-10 -mt-4 pointer-events-none"></div>
+      {/* Jump to bottom pill when scrolled up */}
+      {!autoScroll && messages.length > 0 && (
+        <button
+          type="button"
+          onClick={scrollToBottom}
+          className="absolute bottom-16 left-1/2 -translate-x-1/2 z-30 px-3.5 py-1.5 rounded-full bg-[#FF1E42] text-white text-[11px] font-black shadow-[0_6px_20px_rgba(255,30,66,0.65)] hover:brightness-110 transition-all"
+        >
+          {t.jumpBottom}
+        </button>
+      )}
 
-        {messages.map((msg) => (
-          <div key={msg.id} className="group flex items-start gap-2.5 py-1.5 px-3 rounded-xl hover:bg-white/5 transition-all duration-200 animate-fade-in-up border border-transparent hover:border-white/5">
-
-            {/* Badge Area */}
-            {(msg.role === 'owner' || msg.role === 'moderator' || msg.role === 'vip') && (
-              <div className="mt-1 shrink-0 transform group-hover:scale-110 transition-transform">
-                {getBadge(msg.role)}
-              </div>
-            )}
-
-            {/* Message Content */}
-            <div className="flex flex-wrap items-baseline gap-x-2 text-[13px] md:text-sm leading-relaxed break-words min-w-0 w-full">
-
-              {/* Username */}
-              <span
-                className="font-bold hover:underline cursor-pointer transition-opacity shrink-0 drop-shadow-sm"
-                style={{ color: msg.user.color || '#fff' }}
-              >
-                {msg.user.username}
-              </span>
-
-              {/* Text / Emotes */}
-              <span className={`text-white/80 font-medium group-hover:text-white transition-colors flex flex-wrap items-center gap-x-1 ${lang === 'ar' ? 'font-arabic' : ''}`}>
-                {renderMessage(msg.content)}
-              </span>
-            </div>
-          </div>
-        ))}
+      {/* Footer CTA to post on Kick */}
+      <div className="shrink-0 p-3 border-t border-white/[0.08] bg-black/75 backdrop-blur-md">
+        <a
+          href={`https://kick.com/${channelSlug}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="w-full h-10 rounded-xl bg-gradient-to-r from-[#FF1E42]/20 via-[#FF1E42]/10 to-[#FF1E42]/20 hover:from-[#FF1E42] hover:to-[#7A091B] border border-[#FF1E42]/40 text-[#FFE4E8] hover:text-white text-xs font-black flex items-center justify-center gap-2 transition-all duration-300 shadow-[0_0_20px_rgba(255,30,66,0.15)] hover:shadow-[0_0_24px_rgba(255,30,66,0.5)]"
+        >
+          <span>{t.joinChat}</span>
+          <svg className={`w-3.5 h-3.5 ${lang === 'ar' ? 'rotate-180' : ''}`} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+            <path strokeLinecap="round" strokeLinejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+          </svg>
+        </a>
       </div>
-
-      {/* Decorative Bottom Gradient */}
-      <div className="absolute bottom-0 left-0 right-0 h-8 bg-gradient-to-t from-[#0b0e0f] to-transparent pointer-events-none z-10"></div>
     </div>
   );
 };

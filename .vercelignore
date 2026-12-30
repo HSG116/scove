@@ -1,10 +1,7 @@
-# Legacy PHP admin panel. Vercel has no PHP runtime and treats every file under /api
-# as a serverless function, so these four files break the build if uploaded.
-# They stay in git for the shared host that still serves them.
-api/admin
-
-# Unreferenced by any page — uploaded weight with zero benefit.
-public/1005.MP3
-public/ai-icon.png
-public/hsg-icon.png
-public/hsg-icon-touch.png
+# Local-only files that must not ship with the Vercel deployment.
+tools/
+README.md
+.git/
+.gitignore
+.vercelignore
+*.log

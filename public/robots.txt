@@ -1,4 +1,5 @@
-﻿User-agent: *
+User-agent: *
 Allow: /
+Disallow: /api/
 
-Sitemap: https://ab2dy.vercel.app/sitemap.xml
+Sitemap: https://scove.vercel.app/sitemap.xml

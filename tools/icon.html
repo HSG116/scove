@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<!-- App icon source (512x512) — render with Chrome headless, then downscale for 192/180. -->
+<html>
+<head>
+<meta charset="UTF-8" />
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 512px; height: 512px; overflow: hidden; background: #050508; }
+  .wrap { width: 512px; height: 512px; display: grid; place-items: center;
+    background: radial-gradient(circle at 50% 42%, #2a0710 0%, #12060a 46%, #050508 100%); }
+  .ring { width: 448px; height: 448px; border-radius: 999px; padding: 5px;
+    background: conic-gradient(from 210deg, #FF1E42, #FFE4E8, #7A091B, #FF1E42);
+    box-shadow: 0 0 60px rgba(255,30,66,.55); }
+  .inner { width: 100%; height: 100%; border-radius: 999px; overflow: hidden; background: #050508; border: 2px solid #050508; }
+  img { width: 100%; height: 100%; object-fit: cover; display: block; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="ring"><div class="inner"><img src="../public/scove1-logo.webp" alt="SCOVE" /></div></div>
+  </div>
+</body>
+</html>

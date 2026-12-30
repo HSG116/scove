@@ -11,11 +11,13 @@ const UA =
   'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36';
 
 const HANDLES = {
-  tiktok: 's2c',
-  instagram: 'xAb2dy',
-  twitter: 'xAb2dy',
-  snapchat: 'xAb2dy',
-  youtube: 'UCD7EpD4o6bw24c5o5vu4hGQ', // fallback channel id
+  tiktok: 'scove1',
+  instagram: 'SCOVE_',
+  twitter: 'SCOVE_',
+  snapchat: 'SCOVE_',
+  youtube: '',
+  twitch: 'SCOVE1',
+  whatsapp: '0029VbEYy2F1SWsu56zjJq1U',
 } as const;
 
 type Platform = keyof typeof HANDLES;
@@ -225,6 +227,45 @@ async function resolveYouTubeId(): Promise<string | null> {
   return null;
 }
 
+async function getTwitch(): Promise<{ count: number; source: string }> {
+  // Public Twitch web GQL (same client id the Twitch website uses).
+  const c = new AbortController();
+  const t = setTimeout(() => c.abort(), 7000);
+  try {
+    const r = await fetch('https://gql.twitch.tv/gql', {
+      method: 'POST',
+      headers: {
+        'Client-ID': 'kimne78kx3ncx6brgo4mv6wki5h1ko',
+        'Content-Type': 'application/json',
+        'User-Agent': UA,
+      },
+      body: JSON.stringify({
+        query: 'query($login:String!){user(login:$login){followers{totalCount}}}',
+        variables: { login: HANDLES.twitch.toLowerCase() },
+      }),
+      signal: c.signal,
+    });
+    if (!r.ok) throw new Error(`HTTP ${r.status}`);
+    const d: any = await r.json();
+    const n = parseCompact(d?.data?.user?.followers?.totalCount);
+    if (n) return { count: n, source: 'twitch-gql' };
+  } finally {
+    clearTimeout(t);
+  }
+  throw new Error('twitch: no follower count');
+}
+
+async function getWhatsApp(): Promise<{ count: number; source: string }> {
+  // WhatsApp Channel public page shows "Channel • 1.9K followers".
+  const html = await fetchText(`https://www.whatsapp.com/channel/${HANDLES.whatsapp}`);
+  const m =
+    html.match(/Channel\s*(?:&#x2022;|•)\s*([\d.,]+\s*[KMB]?)\s*followers/i) ||
+    html.match(/([\d.,]+\s*[KMB]?)\s*followers/i);
+  const n = m ? parseCompact(m[1]) : null;
+  if (n) return { count: n, source: 'channel_page' };
+  throw new Error('whatsapp: no follower count');
+}
+
 async function getSnapchat(): Promise<{ count: number; source: string }> {
   // Snapchat has no official public API — best-effort scrape of the public profile page
   try {
@@ -262,7 +303,7 @@ export default async function handler(request: Request) {
   const platform = (searchParams.get('platform') || '').toLowerCase() as Platform;
 
   if (!platform || !(platform in HANDLES)) {
-    return new Response(JSON.stringify({ error: 'Use ?platform=tiktok|instagram|youtube|twitter|snapchat' }), {
+    return new Response(JSON.stringify({ error: 'Use ?platform=tiktok|instagram|youtube|twitter|snapchat|twitch|whatsapp' }), {
       status: 400,
       headers: { 'Content-Type': 'application/json' },
     });
@@ -275,6 +316,8 @@ export default async function handler(request: Request) {
       youtube: getYouTube,
       twitter: getTwitter,
       snapchat: getSnapchat,
+      twitch: getTwitch,
+      whatsapp: getWhatsApp,
     };
     const { count, source } = await loaders[platform]();
     const extra: Record<string, unknown> = {};

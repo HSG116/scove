@@ -1,5 +1,5 @@
 ﻿// ============================================================
-//  Ab2dy AI — GROQ Backend (Vercel Serverless Function)
+//  SCOVE AI — GROQ Backend (Vercel Serverless Function)
 //  POST /api/groq  { messages: [{role, content}] }
 //
 //  نظام التبديل التلقائي (Failover):
@@ -88,13 +88,34 @@ async function tryGroq(
   }
 }
 
+// Only the SCOVE site (and same-host previews) may call this endpoint from a browser.
+const ALLOWED_ORIGINS = ['https://scove.vercel.app', 'https://www.scove.vercel.app'];
+
+function allowOrigin(request: Request): string | null {
+  const origin = request.headers.get('origin');
+  if (!origin) return null;
+  try {
+    const o = new URL(origin);
+    const host = new URL(request.url).host;
+    if (ALLOWED_ORIGINS.includes(o.origin) || o.host === host) return o.origin;
+  } catch {}
+  return 'blocked';
+}
+
 export default async function handler(request: Request) {
-  // CORS
+  const origin = allowOrigin(request);
+  const cors: Record<string, string> = origin && origin !== 'blocked' ? { 'Access-Control-Allow-Origin': origin, Vary: 'Origin' } : {};
+
+  if (origin === 'blocked') {
+    return Response.json({ error: 'Origin not allowed' }, { status: 403 });
+  }
+
+  // CORS preflight
   if (request.method === 'OPTIONS') {
     return new Response(null, {
       status: 204,
       headers: {
-        'Access-Control-Allow-Origin': '*',
+        ...cors,
         'Access-Control-Allow-Methods': 'POST, OPTIONS',
         'Access-Control-Allow-Headers': 'Content-Type, Authorization',
       },
@@ -143,10 +164,7 @@ export default async function handler(request: Request) {
       const result = await tryGroq(KEYS[k], model, clean);
       if (result.ok === true) {
         const reply = (result as { ok: true; reply: string }).reply;
-        return Response.json(
-          { reply, model, keyIndex: k + 1 },
-          { status: 200, headers: { 'Access-Control-Allow-Origin': '*' } },
-        );
+        return Response.json({ reply, model, keyIndex: k + 1 }, { status: 200, headers: cors });
       }
       const failed = result as { ok: false; status: number; error: string };
       attempts.push(`key${k + 1}/${model} → ${failed.status} ${failed.error.slice(0, 100)}`);
@@ -156,8 +174,9 @@ export default async function handler(request: Request) {
     }
   }
 
+  console.warn('[groq] all keys/models failed', attempts.length);
   return Response.json(
-    { error: 'All GROQ keys/models failed. Try again in a moment.', attempts },
-    { status: 502, headers: { 'Access-Control-Allow-Origin': '*' } },
+    { error: 'The assistant is busy. Try again in a moment.' },
+    { status: 502, headers: cors },
   );
 }

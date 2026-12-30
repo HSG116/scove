@@ -2,7 +2,7 @@ node_modules/
 dist/
 *.local
 .env
+.env.*
 .DS_Store
 gcm-diagnose.log
-
-iABS_AR-main - Copy/
+*.log

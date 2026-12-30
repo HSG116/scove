@@ -21,6 +21,9 @@ const json = (body: unknown, status: number, headers: Record<string, string> = {
   new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json', ...headers } });
 
 export default async function handler(request: Request) {
+  if (request.method !== 'GET' && request.method !== 'HEAD') {
+    return json({ error: 'Method not allowed' }, 405, { Allow: 'GET' });
+  }
   const { searchParams } = new URL(request.url);
   const endpoint = searchParams.get('endpoint');
 
@@ -50,8 +53,7 @@ export default async function handler(request: Request) {
     });
 
     if (!apiResponse.ok) {
-      const errorText = await apiResponse.text();
-      return json({ error: `Kick API request failed: ${errorText}` }, apiResponse.status);
+      return json({ error: `Upstream request failed (${apiResponse.status})` }, apiResponse.status);
     }
 
     const data = await apiResponse.json();
@@ -59,7 +61,7 @@ export default async function handler(request: Request) {
     // إرجاع البيانات الصافية للمتصفح مع تفعيل الكاش في سيرفرات Vercel
     return json(data, 200, { 'Cache-Control': 's-maxage=60, stale-while-revalidate=300' }); // كاش لمدة دقيقة
 
-  } catch (error: any) {
-    return json({ error: `Internal Server Error: ${error.message}` }, 500);
+  } catch {
+    return json({ error: 'Upstream request failed' }, 502);
   }
 }

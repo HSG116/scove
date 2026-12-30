@@ -10,7 +10,7 @@ interface BotrixLeaderboardProps {
   lang: 'en' | 'ar';
 }
 
-const API_URL = '/api/kick?endpoint=' + encodeURIComponent('https://botrix.live//api/public/leaderboard?platform=kick&user=ab2dy');
+const API_URL = '/api/kick?endpoint=' + encodeURIComponent('https://botrix.live/api/public/leaderboard?platform=kick&user=scove1');
 /* direct-from-browser first (CORS on kick.com API works, proxy may be CF-blocked), proxy as fallback */
 const kickChannelUrl = (name: string) => `https://kick.com/api/v2/channels/${encodeURIComponent(name)}`;
 
@@ -175,7 +175,7 @@ const BotrixLeaderboard: React.FC<BotrixLeaderboardProps> = ({ lang }) => {
   };
 
   const podium = rich.slice(0, 3);
-  const hueOf = (n: string) => 72 + [...n].reduce((a, ch) => a + ch.charCodeAt(0), 0) * 37 % 78;
+  const hueOf = (n: string) => 338 + [...n].reduce((a, ch) => a + ch.charCodeAt(0), 0) * 19 % 34;
 
   return (
     <div className="w-full animate-fade-in-up" dir={lang === 'ar' ? 'rtl' : 'ltr'}>

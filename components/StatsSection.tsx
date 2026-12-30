@@ -11,7 +11,7 @@ interface StatsSectionProps {
   onPlayClip?: (c: any) => void;
 }
 
-const FALLBACK_IMAGE = "/ab2dy-logo.webp";
+const FALLBACK_IMAGE = "/scove1-logo.webp";
 
 const formatNumber = (num: number) => {
   return new Intl.NumberFormat('en-US', { notation: "compact", maximumFractionDigits: 1 }).format(num || 0);
@@ -53,14 +53,14 @@ const CrownIcon = ({ className }: { className?: string }) => (
   <svg viewBox="0 0 24 24" fill="none" className={className}>
     <defs>
       <linearGradient id="crownGold" x1="0%" y1="0%" x2="100%" y2="100%">
-        <stop offset="0%" stopColor="#E2FFCB" />
-        <stop offset="55%" stopColor="#5BE817" />
-        <stop offset="100%" stopColor="#04110A" />
+        <stop offset="0%" stopColor="#FFE4E8" />
+        <stop offset="55%" stopColor="#FF1E42" />
+        <stop offset="100%" stopColor="#420611" />
       </linearGradient>
     </defs>
     <path fill="url(#crownGold)" d="M2.5 8.5 6.5 12l5.5-7 5.5 7 4-3.5L20 18H4L2.5 8.5z" />
     <rect x="4" y="18.6" width="16" height="2.2" rx="1.1" fill="url(#crownGold)" />
-    <circle cx="12" cy="12.6" r="1.4" fill="#E8FFDC" />
+    <circle cx="12" cy="12.6" r="1.4" fill="#FFE4E8" />
   </svg>
 );
 
@@ -68,9 +68,9 @@ const BoltIcon = ({ className }: { className?: string }) => (
   <svg viewBox="0 0 24 24" fill="none" className={className}>
     <defs>
       <linearGradient id="boltRose" x1="0%" y1="0%" x2="100%" y2="100%">
-        <stop offset="0%" stopColor="#E2FFCB" />
-        <stop offset="55%" stopColor="#A6FF5C" />
-        <stop offset="100%" stopColor="#123A0A" />
+        <stop offset="0%" stopColor="#FFE4E8" />
+        <stop offset="55%" stopColor="#FF6B81" />
+        <stop offset="100%" stopColor="#420611" />
       </linearGradient>
     </defs>
     <path fill="url(#boltRose)" d="M13 2 4.5 13.5H10L9 22l8.5-11.5H12L13 2z" />
@@ -81,9 +81,9 @@ const MedalIcon = ({ className }: { className?: string }) => (
   <svg viewBox="0 0 24 24" fill="none" className={className}>
     <defs>
       <linearGradient id="medalCyan" x1="0%" y1="0%" x2="100%" y2="100%">
-        <stop offset="0%" stopColor="#D8E8FF" />
-        <stop offset="55%" stopColor="#7BEF3D" />
-        <stop offset="100%" stopColor="#8FFF5C" />
+        <stop offset="0%" stopColor="#FFE4E8" />
+        <stop offset="55%" stopColor="#FF4D6A" />
+        <stop offset="100%" stopColor="#FF8599" />
       </linearGradient>
     </defs>
     <path stroke="url(#medalCyan)" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" d="M8.5 9.5 6 2h4.5L12 6.8 13.5 2H18l-2.5 7.5" />
@@ -111,47 +111,47 @@ const LeaderboardCard: React.FC<LeaderboardCardProps> = ({ title, subtitle, data
   // Modern glass config — vibrant but harmonious with storm identity
   const config = {
     yellow: {
-      border: 'border-[#5BE817]/25',
-      text: 'text-[#7BEF3D]',
-      bgIcon: 'bg-[#5BE817]/10',
-      gradient: 'from-[#E2FFCB] to-[#1A5C0A]',
-      subText: 'text-[#7BEF3D]/50',
-      glowColor: '77,141,255',
-      barBright: '#E2FFCB',
-      barDeep: '#1A5C0A',
-      medalBg: 'linear-gradient(160deg,#E2FFCB,#5BE817 55%,#04110A)',
-      orb: 'bg-[#5BE817]/15'
+      border: 'border-[#FF1E42]/25',
+      text: 'text-[#FF4D6A]',
+      bgIcon: 'bg-[#FF1E42]/10',
+      gradient: 'from-[#FFE4E8] to-[#7A091B]',
+      subText: 'text-[#FF6B81]/55',
+      glowColor: '255,30,66',
+      barBright: '#FFE4E8',
+      barDeep: '#7A091B',
+      medalBg: 'linear-gradient(160deg,#FFE4E8,#FF1E42 55%,#140307)',
+      orb: 'bg-[#FF1E42]/15'
     },
     rose: {
-      border: 'border-[#5BE817]/25',
-      text: 'text-[#7BEF3D]',
-      bgIcon: 'bg-[#5BE817]/10',
-      gradient: 'from-[#E2FFCB] to-[#1A5C0A]',
-      subText: 'text-[#7BEF3D]/50',
-      glowColor: '77,141,255',
-      barBright: '#E2FFCB',
-      barDeep: '#1A5C0A',
-      medalBg: 'linear-gradient(160deg,#E2FFCB,#5BE817 55%,#04110A)',
-      orb: 'bg-[#5BE817]/15'
+      border: 'border-[#FF1E42]/25',
+      text: 'text-[#FF4D6A]',
+      bgIcon: 'bg-[#FF1E42]/10',
+      gradient: 'from-[#FFE4E8] to-[#7A091B]',
+      subText: 'text-[#FF6B81]/55',
+      glowColor: '255,30,66',
+      barBright: '#FFE4E8',
+      barDeep: '#7A091B',
+      medalBg: 'linear-gradient(160deg,#FFE4E8,#FF1E42 55%,#140307)',
+      orb: 'bg-[#FF1E42]/15'
     },
     cyan: {
-      border: 'border-[#8FFF5C]/25',
-      text: 'text-[#A6FF5C]',
-      bgIcon: 'bg-[#8FFF5C]/10',
-      gradient: 'from-[#E2FFCB] to-[#A6FF5C]',
-      subText: 'text-[#A6FF5C]/50',
-      glowColor: '156,197,255',
-      barBright: '#E2FFCB',
-      barDeep: '#A6FF5C',
-      medalBg: 'linear-gradient(160deg,#E2FFCB,#A6FF5C 60%,#04110A)',
-      orb: 'bg-[#8FFF5C]/15'
+      border: 'border-[#FF6B81]/25',
+      text: 'text-[#FF8599]',
+      bgIcon: 'bg-[#FF6B81]/10',
+      gradient: 'from-[#FFE4E8] to-[#FF4D6A]',
+      subText: 'text-[#FF8599]/55',
+      glowColor: '255,107,129',
+      barBright: '#FFE4E8',
+      barDeep: '#FF4D6A',
+      medalBg: 'linear-gradient(160deg,#FFE4E8,#FF6B81 60%,#140307)',
+      orb: 'bg-[#FF6B81]/15'
     }
   }[accentColor];
 
   // Helper for Rank Badges — modern pills
   const renderRankBadge = (rank: number) => {
     if (rank === 1) return (
-      <div className="w-9 h-9 rounded-2xl flex items-center justify-center bg-gradient-to-br from-[#E2FFCB] to-[#1A5C0A] shadow-[0_0_20px_rgba(91,232,23,0.5)] border border-white/40 text-[#030603] font-black text-sm shrink-0 rotate-3">
+      <div className="w-9 h-9 rounded-2xl flex items-center justify-center bg-gradient-to-br from-[#FFE4E8] to-[#7A091B] shadow-[0_0_20px_rgba(255,30,66,0.5)] border border-white/40 text-[#050508] font-black text-sm shrink-0 rotate-3">
         1
       </div>
     );
@@ -161,7 +161,7 @@ const LeaderboardCard: React.FC<LeaderboardCardProps> = ({ title, subtitle, data
       </div>
     );
     if (rank === 3) return (
-      <div className="w-8 h-8 rounded-2xl flex items-center justify-center bg-gradient-to-br from-[#7BEF3D] to-[#1A5C0A] shadow-[0_0_14px_rgba(255,138,92,0.4)] border border-white/30 text-white font-black text-xs shrink-0 rotate-2">
+      <div className="w-8 h-8 rounded-2xl flex items-center justify-center bg-gradient-to-br from-[#FF4D6A] to-[#420611] shadow-[0_0_14px_rgba(255,30,66,0.4)] border border-white/30 text-white font-black text-xs shrink-0 rotate-2">
         3
       </div>
     );
@@ -178,7 +178,7 @@ const LeaderboardCard: React.FC<LeaderboardCardProps> = ({ title, subtitle, data
       <div className={`
                  relative flex flex-col items-center justify-center p-4 sm:p-6 text-center rounded-[28px] overflow-hidden
                  bg-white/[0.04] backdrop-blur-2xl border border-white/10
-                 transition-all duration-500 hover:border-[#5BE817]/30 hover:bg-white/[0.05] hover:-translate-y-1 group
+                 transition-all duration-500 hover:border-[#FF1E42]/35 hover:bg-white/[0.05] hover:-translate-y-1 group
                  ${isMain ? 'lg:mt-8 z-10 min-h-[210px] md:min-h-[300px]' : 'min-h-[210px] md:min-h-[280px]'}
                  ${className}
              `}
@@ -258,7 +258,7 @@ const LeaderboardCard: React.FC<LeaderboardCardProps> = ({ title, subtitle, data
             const rank = idx + 2;
             const pct = Math.max(4, Math.round(((entry.quantity || 0) / maxQ) * 100));
             return (
-              <div key={idx} className="relative rounded-2xl p-2.5 md:p-3 transition-all duration-300 group/row hover:bg-white/[0.05] hover:-translate-y-0.5 hover:shadow-[0_14px_34px_-14px_rgba(91,232,23,0.35)] border border-transparent hover:border-[#5BE817]/25 animate-fade-in-up"
+              <div key={idx} className="relative rounded-2xl p-2.5 md:p-3 transition-all duration-300 group/row hover:bg-white/[0.05] hover:-translate-y-0.5 hover:shadow-[0_14px_34px_-14px_rgba(255,30,66,0.35)] border border-transparent hover:border-[#FF1E42]/25 animate-fade-in-up"
                 style={{ animationDelay: `${Math.min(idx * 70, 420)}ms` }}>
                 <div className="flex items-center gap-2.5 min-w-0">
                   <div className="shrink-0 flex justify-center">
@@ -306,6 +306,13 @@ export const HonorSection: React.FC<StatsSectionProps> = ({ lang, report }) => {
     weekly: lang === 'en' ? 'Weekly' : 'أسبوعياً',
     gift: lang === 'en' ? 'Gifts' : 'هدية',
     subBadges: lang === 'en' ? 'Sub Badges' : 'شارات المشتركين',
+    perks: lang === 'en' ? 'Subscriber Vault' : 'خزنة المشتركين',
+    perksSub: lang === 'en' ? 'Subscribe on Kick to support SCOVE and join the subscriber vault.' : 'اشترك عبر كيك لدعم سكوف والانضمام لخزنة المشتركين.',
+    subOnly: lang === 'en' ? 'Subscribers only' : 'حصري للمشتركين',
+    goal: lang === 'en' ? 'Next followers milestone' : 'الهدف القادم للمتابعين',
+    goalTo: lang === 'en' ? 'To goal' : 'إلى الهدف',
+    goalLeft: lang === 'en' ? 'followers to go' : 'متبقي للوصول',
+    subCta: lang === 'en' ? 'Subscribe on Kick' : 'اشترك من كيك',
     noData: lang === 'en' ? 'No Data' : 'لا يوجد بيانات',
 
     // Custom Empty States
@@ -315,32 +322,48 @@ export const HonorSection: React.FC<StatsSectionProps> = ({ lang, report }) => {
   };
 
   useEffect(() => {
-    const channelSlug = 'ab2dy';
+    const channelSlug = 'scove1';
+    let cancelled = false;
 
-    // جلب معلومات القناة (المتابعين)
-    kickFetch(`https://kick.com/api/v2/channels/${channelSlug}`).then(rawData => {
-        const data = rawData?.data || rawData; // فك التغليف إن وجد
-        if (data) {
-            setChannelInfo({
-                followers_count: data.followers_count || 0,
-                subscriber_badges: data.subscriber_badges || []
-            });
-        }
-    }).catch(() => setChannelInfo({ followers_count: 0, subscriber_badges: [] }));
+    const loadChannel = () => {
+      // معلومات القناة (المتابعين)
+      kickFetch(`https://kick.com/api/v2/channels/${channelSlug}`, false).then(rawData => {
+          if (cancelled) return;
+          const data = rawData?.data || rawData;
+          if (data) {
+              setChannelInfo({
+                  followers_count: data.followers_count || 0,
+                  subscriber_badges: data.subscriber_badges || []
+              });
+          }
+      }).catch(() => { if (!cancelled) setChannelInfo(prev => prev || { followers_count: 0, subscriber_badges: [] }); });
 
-    // جلب الداعمين
-    kickFetch(`https://kick.com/api/v2/channels/${channelSlug}/leaderboards`).then(rawData => {
-        const data = rawData?.data || rawData; // فك التغليف
-        if (data) {
-            setLeaderboards({
-                gifts: data.gifts || [],
-                gifts_week: data.gifts_week || [],
-                gifts_month: data.gifts_month || []
-            });
-        }
-    }).catch(() => setLeaderboards({ gifts: [], gifts_week: [], gifts_month: [] }));
+      // الداعمون
+      kickFetch(`https://kick.com/api/v2/channels/${channelSlug}/leaderboards`, false).then(rawData => {
+          if (cancelled) return;
+          const data = rawData?.data || rawData;
+          if (data) {
+              setLeaderboards({
+                  gifts: data.gifts || [],
+                  gifts_week: data.gifts_week || [],
+                  gifts_month: data.gifts_month || []
+              });
+          }
+      }).catch(() => { if (!cancelled) setLeaderboards(prev => prev || { gifts: [], gifts_week: [], gifts_month: [] }); });
+    };
 
+    loadChannel();
+    const refreshId = setInterval(loadChannel, 60000);
+    return () => { cancelled = true; clearInterval(refreshId); };
   }, []);
+
+  const followersCount = channelInfo?.followers_count || 0;
+  const goalStep = followersCount >= 100000 ? 50000 : 5000;
+  const nextGoal = (Math.floor(followersCount / goalStep) + 1) * goalStep;
+  const goalPct = Math.min(100, Math.max(2, Math.round((followersCount / nextGoal) * 100)));
+  const goalRemaining = Math.max(0, nextGoal - followersCount);
+  const ringR = 42;
+  const ringC = 2 * Math.PI * ringR;
 
   return (
     <>
@@ -349,68 +372,77 @@ export const HonorSection: React.FC<StatsSectionProps> = ({ lang, report }) => {
         {/* --- KICK FORTRESS: followers + sub badges in 3D --- */}
         {channelInfo ? (
           <div className="relative [perspective:1200px]">
-            <div className="absolute -inset-2 rounded-[36px] bg-gradient-to-b from-[#5BE817]/15 via-transparent to-transparent blur-2xl pointer-events-none" aria-hidden="true" />
-            <div className="group card-sheen relative overflow-hidden rounded-[30px] border border-[#5BE817]/25 bg-[#030603]/90 backdrop-blur-xl shadow-[0_30px_80px_-20px_rgba(91,232,23,0.3)] [transform-style:preserve-3d]">
-              <div aria-hidden="true" className="absolute -end-8 -bottom-12 opacity-[0.07] scale-[3.2] origin-bottom-right pointer-events-none text-[#5BE817]">
+            <div className="absolute -inset-2 rounded-[36px] bg-gradient-to-b from-[#FF1E42]/15 via-transparent to-transparent blur-2xl pointer-events-none" aria-hidden="true" />
+            <div className="group card-sheen relative overflow-hidden rounded-[30px] border border-[#FF1E42]/25 bg-[#050508]/90 backdrop-blur-xl shadow-[0_30px_80px_-20px_rgba(255,30,66,0.3)] [transform-style:preserve-3d]">
+              <div aria-hidden="true" className="absolute -end-8 -bottom-12 opacity-[0.07] scale-[3.2] origin-bottom-right pointer-events-none text-[#FF1E42]">
                 <KickIcon className="w-24 h-24" />
               </div>
-              <div className="absolute top-0 inset-x-0 h-[2px] bg-gradient-to-l from-transparent via-[#5BE817]/70 to-transparent" />
+              <div className="absolute top-0 inset-x-0 h-[2px] bg-gradient-to-l from-transparent via-[#FF1E42]/70 to-transparent" />
               <div className="relative p-5 sm:p-8 flex flex-col lg:flex-row items-center gap-6 lg:gap-10 [transform-style:preserve-3d]">
 
                 {/* 3D K emblem + live followers */}
                 <div className="flex items-center justify-center sm:justify-start gap-4 sm:gap-5 shrink-0 w-full sm:w-auto">
                   <div className="relative w-[72px] h-[72px] sm:w-24 sm:h-24 shrink-0 [transform:translateZ(36px)]">
-                    <KickIcon className="absolute inset-0 m-auto w-9 h-9 sm:w-12 sm:h-12 translate-x-[6px] translate-y-[7px] text-[#04110A]" aria-hidden="true" />
-                    <KickIcon className="absolute inset-0 m-auto w-9 h-9 sm:w-12 sm:h-12 translate-x-[3px] translate-y-[3px] text-[#1E6B0C]" aria-hidden="true" />
-                    <div className="absolute inset-0 rounded-[22px] sm:rounded-[24px] bg-gradient-to-b from-[#E2FFCB] via-[#A6FF5C] to-[#1E6B0C] border border-[#E2FFCB]/60 shadow-[0_0_44px_rgba(166,255,92,0.55),inset_0_2px_0_rgba(255,255,255,0.5)] flex items-center justify-center transition-transform duration-500 group-hover:scale-105 group-hover:rotate-3">
-                      <KickIcon className="w-9 h-9 sm:w-12 sm:h-12 text-black" />
+                    <KickIcon className="absolute inset-0 m-auto w-9 h-9 sm:w-12 sm:h-12 translate-x-[6px] translate-y-[7px] text-[#140307]" aria-hidden="true" />
+                    <KickIcon className="absolute inset-0 m-auto w-9 h-9 sm:w-12 sm:h-12 translate-x-[3px] translate-y-[3px] text-[#7A091B]" aria-hidden="true" />
+                    <div className="absolute inset-0 rounded-[22px] sm:rounded-[24px] bg-gradient-to-b from-[#FFE4E8] via-[#FF1E42] to-[#420611] border border-[#FFE4E8]/60 shadow-[0_0_44px_rgba(255,30,66,0.55),inset_0_2px_0_rgba(255,255,255,0.5)] flex items-center justify-center transition-transform duration-500 group-hover:scale-105 group-hover:rotate-3">
+                      <KickIcon className="w-9 h-9 sm:w-12 sm:h-12 text-white" />
                     </div>
-                    <span className="absolute -bottom-2 inset-x-6 h-3 rounded-full bg-[#A6FF5C]/50 blur-md" aria-hidden="true" />
+                    <span className="absolute -bottom-2 inset-x-6 h-3 rounded-full bg-[#FF1E42]/50 blur-md" aria-hidden="true" />
                   </div>
                   <div className="min-w-0 text-center sm:text-start [transform:translateZ(18px)]">
-                    <p className="inline-flex items-center gap-1.5 text-[10px] font-black tracking-[0.25em] text-[#7BEF3D] uppercase">
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#5BE817] animate-pulse shadow-[0_0_8px_#5BE817]" />
+                    <p className="inline-flex items-center gap-1.5 text-[10px] font-black tracking-[0.25em] text-[#FF6B81] uppercase">
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#FF1E42] animate-pulse shadow-[0_0_8px_#FF1E42]" />
                       {t.followers} • KICK
                     </p>
                     <p className="text-4xl sm:text-5xl font-black text-white tracking-tighter leading-none mt-1 drop-shadow-lg">
                       <KickCount value={channelInfo.followers_count} />
                     </p>
-                    <a href="https://kick.com/ab2dy/subscribe" target="_blank" rel="noopener noreferrer"
-                      className="mt-2.5 inline-flex items-center gap-1.5 text-[11px] font-black px-5 py-2.5 rounded-full border border-[#5BE817]/60 text-[#7BEF3D] hover:bg-[#5BE817] hover:text-white hover:shadow-[0_0_24px_rgba(91,232,23,0.6)] active:scale-95 transition-all duration-300">
+                    <a href="https://kick.com/scove1/subscribe" target="_blank" rel="noopener noreferrer"
+                      className="mt-2.5 inline-flex items-center gap-1.5 text-[11px] font-black px-5 py-2.5 rounded-full border border-[#FF1E42]/60 text-[#FF6B81] hover:bg-[#FF1E42] hover:text-white hover:shadow-[0_0_24px_rgba(255,30,66,0.6)] active:scale-95 transition-all duration-300">
                       {lang === 'en' ? 'SUBSCRIBE NOW' : 'اشترك الآن'}
                       <svg className={`w-3.5 h-3.5 ${lang === 'ar' ? 'rotate-180' : ''}`} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}><path strokeLinecap="round" strokeLinejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" /></svg>
                     </a>
                   </div>
                 </div>
 
-                {/* sub badges podium */}
-                <div className="flex-1 w-full min-w-0">
-                  {channelInfo.subscriber_badges && channelInfo.subscriber_badges.length > 0 && (
-                    <>
-                      <div className="flex items-center justify-center lg:justify-end gap-2.5 mb-4">
-                        <span className="text-[10px] text-white/40 font-black uppercase tracking-[0.25em]">{t.subBadges}</span>
-                        <span className="text-[10px] font-black px-2 py-0.5 rounded-full bg-[#5BE817]/15 border border-[#5BE817]/40 text-[#7BEF3D]" dir="ltr">{channelInfo.subscriber_badges.length}</span>
+                {/* follower milestone ring */}
+                <div className="flex-1 w-full min-w-0 flex justify-center lg:justify-end">
+                  <div className="relative flex items-center gap-4 sm:gap-5 rounded-3xl border border-[#FF1E42]/25 bg-black/50 px-4 py-4 sm:px-5 sm:py-4.5 w-full sm:w-auto sm:min-w-[300px] overflow-hidden">
+                    <div className="absolute -top-10 -end-8 w-32 h-32 rounded-full bg-[#FF1E42]/15 blur-3xl pointer-events-none" aria-hidden="true" />
+                    <div className="absolute top-0 inset-x-5 h-px bg-gradient-to-l from-transparent via-white/25 to-transparent" aria-hidden="true" />
+                    <div className="relative w-[84px] h-[84px] sm:w-[94px] sm:h-[94px] shrink-0">
+                      <svg viewBox="0 0 100 100" className="w-full h-full -rotate-90">
+                        <defs>
+                          <linearGradient id="goalGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stopColor="#FFE4E8" />
+                            <stop offset="55%" stopColor="#FF1E42" />
+                            <stop offset="100%" stopColor="#7A091B" />
+                          </linearGradient>
+                        </defs>
+                        <circle cx="50" cy="50" r={ringR} fill="none" stroke="rgba(255,255,255,0.07)" strokeWidth="8" />
+                        <circle cx="50" cy="50" r={ringR} fill="none" stroke="url(#goalGrad)" strokeWidth="8" strokeLinecap="round"
+                          strokeDasharray={ringC} strokeDashoffset={ringC * (1 - goalPct / 100)}
+                          style={{ filter: 'drop-shadow(0 0 6px rgba(255,30,66,0.75))', transition: 'stroke-dashoffset 1s ease' }} />
+                      </svg>
+                      <div className="absolute inset-0 flex flex-col items-center justify-center">
+                        <span className="text-lg sm:text-xl font-black text-white leading-none" dir="ltr">{goalPct}%</span>
+                        <span className="text-[7px] sm:text-[8px] font-black text-white/40 uppercase tracking-[0.14em] mt-1">{t.goalTo}</span>
                       </div>
-                      <div className="flex flex-wrap justify-center lg:justify-end gap-2 sm:gap-3.5">
-                        {[...channelInfo.subscriber_badges].sort((a, b) => a.months - b.months).map((badge, i) => (
-                          <div key={badge.id} className="flex flex-col items-center basis-[calc(25%-6px)] sm:basis-auto opacity-0 animate-fade-in-up" style={{ animationDelay: `${i * 90}ms` }}>
-                            <div className="group/badge relative w-14 h-14 sm:w-[68px] sm:h-[68px] rounded-2xl bg-gradient-to-b from-white/[0.08] to-white/[0.02] border border-white/10 p-2 transition-all duration-300 hover:-translate-y-1.5 hover:border-[#5BE817]/60 hover:shadow-[0_14px_30px_-8px_rgba(91,232,23,0.55)]">
-                              <div className="absolute inset-x-3 top-0 h-px bg-gradient-to-l from-transparent via-white/40 to-transparent" />
-                              <img
-                                src={badge.badge_image.src}
-                                alt={`${badge.months} months subscriber badge`}
-                                loading="lazy"
-                                className="w-full h-full object-contain drop-shadow-[0_6px_12px_rgba(0,0,0,0.6)] transition-transform duration-300 group-hover/badge:scale-110"
-                                title={`${badge.months} Months`}
-                              />
-                            </div>
-                            <span className="mt-1.5 text-[9px] sm:text-[10px] font-black text-white/50 tracking-wider" dir="ltr">{badge.months}M</span>
-                            <span className="w-8 h-[3px] rounded-full bg-black/60 border-b border-white/10 mt-1" aria-hidden="true" />
-                          </div>
-                        ))}
+                    </div>
+                    <div className="relative min-w-0 flex-1">
+                      <p className="text-[9px] sm:text-[10px] font-black uppercase tracking-[0.2em] text-[#FF6B81]">{t.goal}</p>
+                      <p className="mt-1 text-2xl sm:text-[28px] font-black text-white leading-none tracking-tight" dir="ltr">
+                        <KickCount value={nextGoal} />
+                      </p>
+                      <p className="mt-1.5 text-[10px] sm:text-[11px] text-white/45 font-bold whitespace-nowrap">
+                        <span className="text-[#FFE4E8]" dir="ltr">{goalRemaining.toLocaleString('en-US')}</span> {t.goalLeft}
+                      </p>
+                      <div className="mt-2 h-1.5 rounded-full bg-white/[0.07] overflow-hidden" dir="ltr">
+                        <div className="h-full rounded-full" style={{ width: `${goalPct}%`, background: 'linear-gradient(90deg,#FFE4E8,#FF1E42 55%,#7A091B)', boxShadow: '0 0 10px rgba(255,30,66,0.7)', transition: 'width 1s ease' }} />
                       </div>
-                    </>
-                  )}
+                    </div>
+                  </div>
                 </div>
 
               </div>
@@ -420,26 +452,82 @@ export const HonorSection: React.FC<StatsSectionProps> = ({ lang, report }) => {
           <Skeleton className="h-32 w-full rounded-[30px]" />
         )}
 
+        {/* --- SUBSCRIBER VAULT --- */}
+        {channelInfo && (
+          <div className="relative rounded-[30px] p-[1.5px] overflow-hidden shadow-[0_30px_80px_-24px_rgba(255,30,66,0.35)]"
+            style={{ background: 'linear-gradient(135deg, rgba(255,228,232,.6), rgba(255,30,66,.6) 26%, rgba(255,255,255,.06) 54%, rgba(255,30,66,.55))' }}>
+            <div className="relative rounded-[28.5px] bg-[#07070b] overflow-hidden">
+              <div aria-hidden="true" className="absolute -top-28 -start-20 w-96 h-96 rounded-full bg-[#FF1E42]/[0.17] blur-[110px] pointer-events-none" />
+              <div aria-hidden="true" className="absolute -bottom-32 -end-16 w-96 h-96 rounded-full bg-[#7A091B]/[0.3] blur-[110px] pointer-events-none" />
+              <p aria-hidden="true" className="absolute -bottom-5 end-2 sm:end-8 font-gaming text-[26vw] sm:text-[150px] leading-none text-stroke opacity-[0.13] select-none pointer-events-none" dir="ltr">VAULT</p>
+              <span aria-hidden="true" className="absolute top-0 inset-x-0 h-[2px] bg-gradient-to-l from-transparent via-[#FF1E42]/85 to-transparent" />
+
+              <div className="relative p-5 sm:p-7 md:p-8 flex flex-col md:flex-row md:items-center gap-6 md:gap-9">
+                <div className="flex items-center gap-4 sm:gap-5 min-w-0 flex-1">
+                  <span className="relative w-[68px] h-[68px] sm:w-[84px] sm:h-[84px] shrink-0">
+                    <span aria-hidden="true" className="absolute -inset-2.5 rounded-[30px] animate-ring-orbit"
+                      style={{
+                        background: 'conic-gradient(from 0deg, transparent 0 58%, rgba(255,30,66,.9) 78%, #FFE4E8 90%, transparent 100%)',
+                        WebkitMask: 'linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0)',
+                        WebkitMaskComposite: 'xor',
+                        maskComposite: 'exclude',
+                        padding: '1.5px',
+                      }} />
+                    <span className="relative w-full h-full rounded-[22px] sm:rounded-[26px] flex items-center justify-center border border-[#FFE4E8]/35 transition-transform duration-500 hover:scale-105 hover:-rotate-3"
+                      style={{ background: 'linear-gradient(160deg,#FFE4E8 0%,#FF4D6A 24%,#FF1E42 55%,#420611 100%)', boxShadow: '0 18px 44px -12px rgba(255,30,66,0.85), inset 0 1px 0 rgba(255,255,255,0.5)' }}>
+                      <KickIcon className="w-8 h-8 sm:w-10 sm:h-10 text-white drop-shadow-[0_2px_6px_rgba(0,0,0,0.55)]" />
+                      <span aria-hidden="true" className="absolute inset-x-4 top-1 h-1/3 rounded-t-full bg-gradient-to-b from-white/35 to-transparent" />
+                      <span aria-hidden="true" className="absolute -bottom-2 inset-x-7 h-3 rounded-full bg-[#FF1E42]/50 blur-md" />
+                    </span>
+                  </span>
+                  <div className="min-w-0">
+                    <span className="inline-flex items-center gap-1.5 text-[9px] font-black tracking-[0.28em] uppercase text-[#FF6B81]" dir="ltr">
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#FF1E42] animate-pulse shadow-[0_0_8px_#FF1E42]" />
+                      KICK • SUB VAULT
+                    </span>
+                    <div className="flex items-center gap-2 flex-wrap mt-1.5">
+                      <h3 className={`text-xl sm:text-2xl md:text-3xl font-black text-white tracking-tight leading-none ${lang === 'ar' ? 'font-arabic' : ''}`}>{t.perks}</h3>
+                      <span className="inline-flex items-center gap-1.5 text-[9px] font-black px-2.5 py-1 rounded-full bg-[#FF1E42]/15 border border-[#FF1E42]/45 text-[#FF6B81]">
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#FF1E42] animate-pulse shadow-[0_0_8px_#FF1E42]" />{t.subOnly}
+                      </span>
+                    </div>
+                    <p className="mt-2 text-[12px] sm:text-[13px] text-white/50 font-bold leading-relaxed max-w-md">{t.perksSub}</p>
+                  </div>
+                </div>
+
+                <a href="https://kick.com/scove1/subscribe" target="_blank" rel="noopener noreferrer"
+                  className="group/cta relative overflow-hidden shrink-0 w-full md:w-auto min-h-[56px] px-8 rounded-2xl inline-flex items-center justify-center gap-2.5 text-[15px] font-black text-white border border-[#FFE4E8]/35 shadow-[0_18px_44px_-14px_rgba(255,30,66,0.85),inset_0_1px_0_rgba(255,255,255,0.4)] hover:brightness-110 hover:-translate-y-0.5 active:scale-[0.97] transition-all duration-300"
+                  style={{ background: 'linear-gradient(135deg,#FF4D6A 0%,#FF1E42 48%,#7A091B 100%)' }}>
+                  <span aria-hidden="true" className="absolute top-0 -left-1/3 h-full w-1/3 skew-x-[-18deg] bg-gradient-to-r from-transparent via-white/40 to-transparent transition-all duration-700 group-hover/cta:left-[120%]" />
+                  <KickIcon className="w-5 h-5 shrink-0" />
+                  {t.subCta}
+                  <svg className={`w-4 h-4 shrink-0 ${lang === 'ar' ? 'rotate-180' : ''}`} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}><path strokeLinecap="round" strokeLinejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" /></svg>
+                </a>
+              </div>
+            </div>
+          </div>
+        )}
+
         {/* --- LEADERBOARDS --- */}
         <div className="relative space-y-7">
 
           {/* Modern Header */}
           <div className="relative rounded-[28px] border border-white/10 bg-white/[0.03] backdrop-blur-2xl overflow-hidden">
-            <div className="absolute -top-20 start-1/3 w-96 h-96 rounded-full bg-[#5BE817]/[0.08] blur-[100px] pointer-events-none" aria-hidden="true" />
-            <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-l from-transparent via-[#5BE817]/60 to-transparent" aria-hidden="true" />
+            <div className="absolute -top-20 start-1/3 w-96 h-96 rounded-full bg-[#FF1E42]/[0.08] blur-[100px] pointer-events-none" aria-hidden="true" />
+            <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-l from-transparent via-[#FF1E42]/60 to-transparent" aria-hidden="true" />
             <div className="relative p-5 sm:p-6 lg:p-7 flex flex-col md:flex-row items-center gap-4 lg:gap-5 text-center md:text-start">
-              <span className="relative w-14 h-14 lg:w-16 lg:h-16 rounded-[20px] flex items-center justify-center shrink-0 border border-[#5BE817]/50 bg-[#030603] transition-transform duration-500 hover:scale-110 hover:-rotate-6"
-                style={{ boxShadow: '0 16px 40px -12px rgba(91,232,23,0.65), inset 0 1px 0 rgba(167,243,148,0.25), 0 0 28px -6px rgba(91,232,23,0.5)' }}>
+              <span className="relative w-14 h-14 lg:w-16 lg:h-16 rounded-[20px] flex items-center justify-center shrink-0 border border-[#FF1E42]/50 bg-[#050508] transition-transform duration-500 hover:scale-110 hover:-rotate-6"
+                style={{ boxShadow: '0 16px 40px -12px rgba(255,30,66,0.65), inset 0 1px 0 rgba(255,228,232,0.25), 0 0 28px -6px rgba(255,30,66,0.5)' }}>
                 <CrownIcon className="w-7 h-7 lg:w-8 lg:h-8" />
               </span>
               <div className="min-w-0 flex-1">
                 <h2 className={`text-[22px] sm:text-[26px] lg:text-4xl font-black text-white tracking-tight leading-tight lg:leading-none ${lang === 'ar' ? 'font-arabic' : ''}`}>
                   {t.topGifters}
                 </h2>
-                <p className="text-[9px] sm:text-[11px] font-black uppercase tracking-[0.28em] bg-gradient-to-r from-[#E2FFCB] to-[#1A5C0A] bg-clip-text text-transparent mt-1.5 lg:mt-2" dir="ltr">HALL OF GENEROSITY • LIVE</p>
+                <p className="text-[9px] sm:text-[11px] font-black uppercase tracking-[0.28em] bg-gradient-to-r from-[#FFE4E8] to-[#7A091B] bg-clip-text text-transparent mt-1.5 lg:mt-2" dir="ltr">HALL OF GENEROSITY • LIVE</p>
               </div>
-              <span className="shrink-0 inline-flex items-center justify-center gap-2 text-[10px] font-black px-3.5 py-2 rounded-full bg-[#5BE817]/10 border border-[#5BE817]/30 text-[#7BEF3D] self-center md:self-auto">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#5BE817] animate-pulse shadow-[0_0_10px_#5BE817]" />
+              <span className="shrink-0 inline-flex items-center justify-center gap-2 text-[10px] font-black px-3.5 py-2 rounded-full bg-[#FF1E42]/10 border border-[#FF1E42]/30 text-[#FF6B81] self-center md:self-auto">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#FF1E42] animate-pulse shadow-[0_0_10px_#FF1E42]" />
                 {lang === 'en' ? 'UPDATED LIVE' : 'يتحدث مباشرة'}
               </span>
             </div>
@@ -513,7 +601,7 @@ export const HonorSection: React.FC<StatsSectionProps> = ({ lang, report }) => {
   );
 };
 
-export const ArchiveSection: React.FC<StatsSectionProps> = ({ lang, onPlayVod, onPlayClip }) => {
+export const ArchiveSection: React.FC<StatsSectionProps> = ({ lang }) => {
   const [clips, setClips] = useState<Clip[] | null>(null);
   const [videos, setVideos] = useState<Video[] | null>(null);
 
@@ -525,7 +613,7 @@ export const ArchiveSection: React.FC<StatsSectionProps> = ({ lang, onPlayVod, o
   };
 
   useEffect(() => {
-    const channelSlug = 'ab2dy';
+    const channelSlug = 'scove1';
 
     // جلب اللقطات (آخر اللقطات مع منطق استخراج قوي لضمان ظهور البيانات)
     kickFetch(`https://kick.com/api/v2/channels/${channelSlug}/clips`).then(rawData => {
@@ -556,24 +644,24 @@ export const ArchiveSection: React.FC<StatsSectionProps> = ({ lang, onPlayVod, o
         {/* --- CLIPS & VODS GRID --- */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 lg:gap-7">
 
-          {/* CLIPS — modern reel */}
+          {/* CLIPS — direct to Kick */}
           <div className="group/sec relative rounded-[28px] border border-white/10 bg-white/[0.03] backdrop-blur-2xl overflow-hidden transition-colors duration-500 hover:border-white/20">
-            <div className="absolute -top-24 end-0 w-80 h-80 rounded-full bg-[#A6FF5C]/[0.10] blur-[100px] pointer-events-none" aria-hidden="true" />
+            <div className="absolute -top-24 end-0 w-80 h-80 rounded-full bg-[#FF1E42]/[0.10] blur-[100px] pointer-events-none" aria-hidden="true" />
             <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-l from-transparent via-white/40 to-transparent" aria-hidden="true" />
             <div className="relative p-4 sm:p-5">
             <div className="flex items-center gap-3">
               <div className="relative shrink-0">
-                <div className="absolute -inset-1.5 bg-[#5BE817]/40 blur-xl opacity-40 rounded-2xl" aria-hidden="true" />
-                <div className="relative w-12 h-12 rounded-2xl bg-gradient-to-b from-[#E2FFCB] via-[#5BE817] to-[#04110A] border border-[#E2FFCB]/40 shadow-[0_12px_32px_-8px_rgba(91,232,23,0.6)] flex items-center justify-center transition-transform duration-500 hover:rotate-6 hover:scale-110">
-                  <svg className="w-5 h-5 text-black" fill="currentColor" viewBox="0 0 24 24"><path d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" /></svg>
+                <div className="absolute -inset-1.5 bg-[#FF1E42]/40 blur-xl opacity-40 rounded-2xl" aria-hidden="true" />
+                <div className="relative w-12 h-12 rounded-2xl bg-gradient-to-b from-[#FFE4E8] via-[#FF1E42] to-[#420611] border border-[#FFE4E8]/40 shadow-[0_12px_32px_-8px_rgba(255,30,66,0.6)] flex items-center justify-center transition-transform duration-500 hover:rotate-6 hover:scale-110">
+                  <svg className="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" /></svg>
                 </div>
               </div>
               <div className="min-w-0 flex-1">
                 <h3 className="text-lg sm:text-xl font-black text-white tracking-tight leading-none">{t.recentClips}</h3>
-                <p className="text-[10px] font-black text-white/35 uppercase tracking-[0.24em] mt-1.5" dir="ltr">{clips?.length || 0} CLIPS • FRESH</p>
+                <p className="text-[10px] font-black text-white/35 uppercase tracking-[0.24em] mt-1.5" dir="ltr">{clips?.length || 0} CLIPS • KICK</p>
               </div>
-              <a href="https://kick.com/ab2dy/clips" target="_blank" rel="noreferrer"
-                className="shrink-0 inline-flex items-center gap-1.5 text-[11px] font-black px-4 py-2.5 rounded-2xl bg-white/[0.05] border border-white/10 text-white/60 hover:text-[#030603] hover:bg-[#7BEF3D] hover:border-[#7BEF3D] hover:shadow-[0_0_24px_rgba(91,232,23,0.5)] active:scale-95 transition-all duration-300">
+              <a href="https://kick.com/scove1/clips" target="_blank" rel="noopener noreferrer"
+                className="shrink-0 inline-flex items-center gap-1.5 text-[11px] font-black px-4 py-2.5 rounded-2xl bg-white/[0.05] border border-white/10 text-white/60 hover:text-white hover:bg-[#FF1E42] hover:border-[#FF1E42] hover:shadow-[0_0_24px_rgba(255,30,66,0.5)] active:scale-95 transition-all duration-300">
                 {lang === 'en' ? 'VIEW ALL' : 'عرض الكل'}
                 <svg className={`w-3.5 h-3.5 ${lang === 'ar' ? 'rotate-180' : ''}`} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}><path strokeLinecap="round" strokeLinejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" /></svg>
               </a>
@@ -586,11 +674,10 @@ export const ArchiveSection: React.FC<StatsSectionProps> = ({ lang, onPlayVod, o
                   {clips.map((clip, i) => (
                     <div key={clip.id} className="animate-fade-in-up" style={{ animationDelay: `${i * 90}ms` }}>
                       <a
-                        href={`https://kick.com/ab2dy/clips/${clip.id}`}
+                        href={`https://kick.com/scove1/clips/${clip.id}`}
                         target="_blank"
-                        rel="noreferrer"
-                        onClick={onPlayClip ? (e) => { e.preventDefault(); onPlayClip(clip); } : undefined}
-                        className="group relative block aspect-video rounded-3xl overflow-hidden border border-white/10 bg-black transition-all duration-500 hover:border-[#5BE817]/60 hover:-translate-y-1.5 hover:shadow-[0_24px_60px_-16px_rgba(91,232,23,0.45)]"
+                        rel="noopener noreferrer"
+                        className="group relative block aspect-video rounded-3xl overflow-hidden border border-white/10 bg-black transition-all duration-500 hover:border-[#FF1E42]/60 hover:-translate-y-1.5 hover:shadow-[0_24px_60px_-16px_rgba(255,30,66,0.45)]"
                       >
                         <img
                           src={clip.thumbnail_url || FALLBACK_IMAGE}
@@ -603,9 +690,9 @@ export const ArchiveSection: React.FC<StatsSectionProps> = ({ lang, onPlayVod, o
                         />
                         <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent pointer-events-none" />
                         <span className="absolute top-2 start-2 min-w-[26px] h-[26px] px-2 rounded-xl bg-black/70 backdrop-blur border border-white/20 text-white text-[10px] font-black flex items-center justify-center" dir="ltr">#{i + 1}</span>
-                        <span className="absolute top-2 end-2 inline-flex items-center gap-1 text-[9px] font-black px-2 py-1 rounded-lg bg-[#5BE817] text-[#030603] opacity-0 group-hover:opacity-100 transition-all duration-300 translate-y-1 group-hover:translate-y-0">
+                        <span className="absolute top-2 end-2 inline-flex items-center gap-1 text-[9px] font-black px-2 py-1 rounded-lg bg-[#FF1E42] text-white opacity-0 group-hover:opacity-100 transition-all duration-300 translate-y-1 group-hover:translate-y-0">
                           <svg className="w-3 h-3 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg>
-                          PLAY
+                          KICK
                         </span>
                         <span className="absolute inset-0 m-auto w-11 h-11 rounded-full bg-white/10 backdrop-blur-xl border border-white/30 flex items-center justify-center opacity-0 scale-50 group-hover:opacity-100 group-hover:scale-100 transition-all duration-300 shadow-[0_0_30px_rgba(255,255,255,0.3)]">
                           <svg className="w-5 h-5 fill-white translate-x-[1px] rtl:-translate-x-[1px]" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg>
@@ -618,7 +705,7 @@ export const ArchiveSection: React.FC<StatsSectionProps> = ({ lang, onPlayVod, o
                               <span dir="ltr">{formatNumber(clip.view_count)}</span>
                             </span>
                             {(clip.creator as any)?.username && (
-                              <span className="text-[9px] sm:text-[10px] text-[#7BEF3D] font-bold truncate" dir="auto">@{(clip.creator as any).username}</span>
+                              <span className="text-[9px] sm:text-[10px] text-[#FF6B81] font-bold truncate" dir="auto">@{(clip.creator as any).username}</span>
                             )}
                           </div>
                         </div>
@@ -638,24 +725,24 @@ export const ArchiveSection: React.FC<StatsSectionProps> = ({ lang, onPlayVod, o
             </div>
           </div>
 
-          {/* VIDEOS — modern archive */}
+          {/* VIDEOS — direct to Kick */}
           <div className="group/sec relative rounded-[28px] border border-white/10 bg-white/[0.03] backdrop-blur-2xl overflow-hidden transition-colors duration-500 hover:border-white/20">
-            <div className="absolute -top-24 start-0 w-80 h-80 rounded-full bg-[#8FFF5C]/[0.08] blur-[100px] pointer-events-none" aria-hidden="true" />
+            <div className="absolute -top-24 start-0 w-80 h-80 rounded-full bg-[#FF6B81]/[0.08] blur-[100px] pointer-events-none" aria-hidden="true" />
             <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-l from-transparent via-white/40 to-transparent" aria-hidden="true" />
             <div className="relative p-4 sm:p-5">
             <div className="flex items-center gap-3">
               <div className="relative shrink-0">
-                <div className="absolute -inset-1.5 bg-[#8FFF5C]/30 blur-xl opacity-40 rounded-2xl" aria-hidden="true" />
-                <div className="relative w-12 h-12 rounded-2xl bg-gradient-to-b from-[#E2FFCB] via-[#A6FF5C] to-[#04110A] border border-white/25 shadow-[0_12px_32px_-8px_rgba(91,232,23,0.55)] flex items-center justify-center transition-transform duration-500 hover:rotate-6 hover:scale-110">
-                  <svg className="w-5 h-5 text-black" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}><path strokeLinecap="round" strokeLinejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                <div className="absolute -inset-1.5 bg-[#FF6B81]/30 blur-xl opacity-40 rounded-2xl" aria-hidden="true" />
+                <div className="relative w-12 h-12 rounded-2xl bg-gradient-to-b from-[#FFE4E8] via-[#FF4D6A] to-[#420611] border border-white/25 shadow-[0_12px_32px_-8px_rgba(255,30,66,0.55)] flex items-center justify-center transition-transform duration-500 hover:rotate-6 hover:scale-110">
+                  <svg className="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}><path strokeLinecap="round" strokeLinejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
                 </div>
               </div>
               <div className="min-w-0 flex-1">
                 <h3 className="text-lg sm:text-xl font-black text-white tracking-tight leading-none">{t.recentVods}</h3>
-                <p className="text-[10px] font-black text-white/35 uppercase tracking-[0.24em] mt-1.5" dir="ltr">{videos?.length || 0} VODS • ARCHIVE</p>
+                <p className="text-[10px] font-black text-white/35 uppercase tracking-[0.24em] mt-1.5" dir="ltr">{videos?.length || 0} VODS • KICK</p>
               </div>
-              <a href="https://kick.com/ab2dy/videos" target="_blank" rel="noopener noreferrer"
-                className="shrink-0 inline-flex items-center gap-1.5 text-[11px] font-black px-4 py-2.5 rounded-2xl bg-white/[0.05] border border-white/10 text-white/60 hover:text-black hover:bg-[#E2FFCB] hover:border-[#E2FFCB] hover:shadow-[0_0_24px_rgba(166,255,92,0.5)] active:scale-95 transition-all duration-300">
+              <a href="https://kick.com/scove1/videos" target="_blank" rel="noopener noreferrer"
+                className="shrink-0 inline-flex items-center gap-1.5 text-[11px] font-black px-4 py-2.5 rounded-2xl bg-white/[0.05] border border-white/10 text-white/60 hover:text-white hover:bg-[#FF1E42] hover:border-[#FF1E42] hover:shadow-[0_0_24px_rgba(255,30,66,0.5)] active:scale-95 transition-all duration-300">
                 {lang === 'en' ? 'VIEW ALL' : 'عرض الكل'}
                 <svg className={`w-3.5 h-3.5 ${lang === 'ar' ? 'rotate-180' : ''}`} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}><path strokeLinecap="round" strokeLinejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" /></svg>
               </a>
@@ -665,18 +752,16 @@ export const ArchiveSection: React.FC<StatsSectionProps> = ({ lang, onPlayVod, o
               videos.length > 0 ? (
                 <div className="space-y-2.5 mt-4">
                   {videos.map((video, i) => {
-                    // Kick VOD pages need the video UUID (numeric ids land on the wrong page)
                     const vv: any = video as any;
                     const videoUUID = vv.uuid || vv.video?.uuid || vv.id;
                     const dur = (video as any).duration || 0;
                     return (
                       <div key={video.id} className="animate-fade-in-up" style={{ animationDelay: `${i * 100}ms` }}>
                         <a
-                          href={`https://kick.com/ab2dy/videos/${videoUUID}`}
+                          href={`https://kick.com/scove1/videos/${videoUUID}`}
                           target="_blank"
                           rel="noopener noreferrer"
-                          onClick={onPlayVod ? (e) => { e.preventDefault(); onPlayVod(video); } : undefined}
-                          className="group flex gap-3 p-2.5 rounded-3xl bg-black/40 border border-white/[0.07] hover:border-[#E2FFCB]/50 hover:bg-white/[0.05] hover:-translate-y-1 hover:shadow-[0_20px_50px_-16px_rgba(166,255,92,0.35)] active:scale-[0.99] transition-all duration-300 cursor-pointer"
+                          className="group flex gap-3 p-2.5 rounded-3xl bg-black/40 border border-white/[0.07] hover:border-[#FF1E42]/55 hover:bg-white/[0.05] hover:-translate-y-1 hover:shadow-[0_20px_50px_-16px_rgba(255,30,66,0.35)] active:scale-[0.99] transition-all duration-300 cursor-pointer"
                         >
                           <div className="relative w-32 sm:w-44 aspect-video rounded-2xl overflow-hidden shrink-0 bg-black border border-white/10 group-hover:border-white/25 transition-colors duration-300">
                             <img
@@ -695,10 +780,10 @@ export const ArchiveSection: React.FC<StatsSectionProps> = ({ lang, onPlayVod, o
                               </div>
                             </div>
                             {dur > 0 && <span className="absolute bottom-1.5 end-1.5 text-[9px] font-black px-2 py-1 rounded-lg bg-black/80 backdrop-blur border border-white/20 text-white" dir="ltr">{fmtDur(dur)}</span>}
-                            <span className="absolute top-1.5 start-1.5 text-[8px] font-black px-2 py-1 rounded-lg bg-[#E2FFCB] text-black" dir="ltr">VOD</span>
+                            <span className="absolute top-1.5 start-1.5 text-[8px] font-black px-2 py-1 rounded-lg bg-[#FF1E42] text-white" dir="ltr">KICK VOD</span>
                           </div>
                           <div className="min-w-0 flex-1 flex flex-col justify-center gap-1.5 py-1">
-                            <h4 className="text-[13px] sm:text-sm font-black text-white leading-snug line-clamp-2 group-hover:text-[#E2FFCB] transition-colors">
+                            <h4 className="text-[13px] sm:text-sm font-black text-white leading-snug line-clamp-2 group-hover:text-[#FFE4E8] transition-colors">
                               {video.session_title || video.title || 'Past Stream'}
                             </h4>
                             <div className="flex items-center gap-2 text-[10px] sm:text-[11px] text-white/45 font-bold">
@@ -709,7 +794,7 @@ export const ArchiveSection: React.FC<StatsSectionProps> = ({ lang, onPlayVod, o
                               </span>
                             </div>
                           </div>
-                          <span className="self-center shrink-0 w-10 h-10 rounded-2xl bg-white/[0.05] border border-white/10 hidden sm:flex items-center justify-center text-white/40 group-hover:text-black group-hover:bg-[#E2FFCB] group-hover:border-[#E2FFCB] group-hover:translate-x-1 rtl:group-hover:-translate-x-1 transition-all duration-300">
+                          <span className="self-center shrink-0 w-10 h-10 rounded-2xl bg-white/[0.05] border border-white/10 hidden sm:flex items-center justify-center text-white/40 group-hover:text-white group-hover:bg-[#FF1E42] group-hover:border-[#FF1E42] group-hover:translate-x-1 rtl:group-hover:-translate-x-1 transition-all duration-300">
                             <svg className={`w-4 h-4 ${lang === 'ar' ? 'rotate-180' : ''}`} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}><path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" /></svg>
                           </span>
                         </a>
