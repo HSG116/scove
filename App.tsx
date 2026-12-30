@@ -102,10 +102,10 @@ const TRANSLATIONS = {
     },
     ar: {
         status: 'بث مباشر الآن', statusOffline: 'غير متصل حالياً',
-        headerTitle: 'مركز سكوف الرسمي',
+        headerTitle: 'مركز سكوف',
         eyebrow: 'ستريمر سعودي • كيك',
         nameAr: 'SCOVE',
-        bio: 'SCOVE (عبدالرحمن) – ستريمر سعودي على كيك. بثوث يومية، تحديات حماسية، قيمنق وسهرات ما تنسى. هذا مركزك الرسمي: كل المنصات، كل الأرقام وكل اللقطات في مكان واحد.',
+        bio: 'SCOVE (عبدالرحمن) – ستريمر سعودي على كيك. بثوث يومية، تحديات حماسية، قيمنق وليالي ما تنسى. هذا مركزك الرسمي: كل المنصات، كل الأرقام وكل اللقطات في مكان واحد.',
         tags: ['كيك', 'Just Chatting', 'قيمنق', 'تحديات'],
         defaultStreamTitle: 'تابع البثوث السابقة | تابعني الآن',
         defaultCategory: 'غير متصل',
@@ -244,7 +244,7 @@ const SectionHeading: React.FC<{ no: string; title: string; sub?: string; en?: s
 
 const Marquee: React.FC<{ lang: Language }> = ({ lang }) => {
     const items = lang === 'ar'
-        ? ['SCOVE عبدالرحمن', 'ستريمر سعودي', 'بثوث أسطورية', 'تفاعل لا يتوقف', 'تحديات سكوف', 'سهرات كيك', 'SCOVE ERA']
+        ? ['SCOVE عبدالرحمن', 'ستريمر سعودي', 'بثوث أسطورية', 'تفاعل لا يتوقف', 'تحديات سكوف', 'ليالي كيك', 'SCOVE ERA']
         : ['SCOVE ABDULRAHMAN', 'SAUDI STREAMER', 'EPIC STREAMS', 'NONSTOP HYPE', 'SCOVE ERA', 'KICK LIVE', 'DAILY STREAMS'];
     const row = [...items, ...items];
     return (

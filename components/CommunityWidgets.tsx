@@ -74,7 +74,7 @@ interface XLive {
 const X_FALLBACK: XLive = {
    name: 'SCOVE | عبدالرحمن',
    handle: X_HANDLE,
-   bio: 'ستريمر سعودي على كيك — بثوث يومية، تحديات وسهرات ما تنسى.',
+   bio: 'ستريمر سعودي على كيك — بثوث يومية، تحديات وليالي ما تنسى.',
    location: '',
    joined: '',
    website: 'kick.com/scove1',

@@ -1,11 +1,11 @@
 <p align="center">
-  <img src="./public/og-scove.png" alt="SCOVE — مركز سكوف الرسمي" width="100%" style="border-radius: 20px;" />
+  <img src="./public/og-scove.png" alt="SCOVE — بث مباشر على كيك" width="100%" style="border-radius: 20px;" />
 </p>
 
-<h1 align="center">⚡ SCOVE — مركز سكوف الرسمي</h1>
+<h1 align="center">⚡ SCOVE — Abdulrahman</h1>
 
 <p align="center">
-  <strong>المركز الرسمي للستريمر السعودي SCOVE (عبدالرحمن) — بث مباشر على كيك.</strong>
+  <strong>صفحة ستريمر سعودي SCOVE (عبدالرحمن) — بث مباشر على كيك.</strong>
 </p>
 
 <p align="center">
