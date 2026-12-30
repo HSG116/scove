@@ -3,6 +3,7 @@ import { KickIcon, XIcon, WhatsAppIcon, DiscordIcon, TwitchIcon } from './compon
 import { SocialLink, Language } from './types';
 import { StreamPlayer } from './components/StreamPlayer';
 import { SiteHeader } from './components/SiteHeader';
+import { DokanCard } from './components/DokanCard';
 
 // Heavy below-fold chunks — split out of the first paint
 const HonorSection = lazy(() => import('./components/StatsSection').then(m => ({ default: m.HonorSection })));
@@ -19,12 +20,10 @@ import { getAllSocialMediaStats, formatFollowerCount, readSocialCache, SOCIAL_TT
 
 const PC_BACKGROUND = "/bg-scove.png";
 const BANNER_IMAGE = "/scove1-banner.png";
-const DOKAN_LOGO = "/dokan-scove.png";
 const CHANNEL_SLUG = 'scove1';
 const DISCORD_INVITE = 'scov';
 const WHATSAPP_URL = 'https://www.whatsapp.com/channel/0029VbEYy2F1SWsu56zjJq1U';
 const X_URL = 'https://x.com/SCOVE_';
-const DOKAN_URL = 'https://tip.dokan.sa/scove1';
 
 const createSocialLink = (key: string, value: string, followerCount?: string, specialDetail?: string): SocialLink | null => {
     if (!value) return null;
@@ -68,7 +67,7 @@ const buildDefaultSocials = (stats: Record<string, string>): SocialLink[] => ([
     { ...KICK_SOCIAL, followerCount: stats['KICK'] || KICK_SOCIAL.followerCount },
     { ...TWITCH_SOCIAL, followerCount: stats['Twitch'] || TWITCH_SOCIAL.followerCount },
     createSocialLink('whatsapp', WHATSAPP_URL, stats['WhatsApp'] || '—', 'قناة الواتساب • كل جديد'),
-    createSocialLink('discord', `https://discord.gg/${DISCORD_INVITE}`, stats['Discord'], 'مقر المجتمع • لفل ون'),
+    createSocialLink('discord', `https://discord.gg/${DISCORD_INVITE}`, stats['Discord'], 'مقر المجتمع الرسمي'),
     createSocialLink('twitter', X_URL, stats['X'], 'الأخبار والتحديثات أول بأول'),
 ].filter(Boolean) as SocialLink[]);
 
@@ -76,14 +75,14 @@ const TRANSLATIONS = {
     en: {
         status: 'LIVE NOW', statusOffline: 'OFFLINE',
         headerTitle: 'SCOVE Official Hub',
-        eyebrow: 'Saudi Streamer • Level One Management',
+        eyebrow: 'Saudi Streamer • Kick',
         nameAr: 'SCOVE',
-        bio: 'SCOVE (Abdulrahman) — Saudi streamer on Kick & Level One Management. Daily streams, high-energy challenges, gaming, and unforgettable nights. Your official hub for every platform, live stats, and clips.',
-        tags: ['Level One', 'Just Chatting', 'Gaming', 'Saudi'],
+        bio: 'SCOVE (Abdulrahman) — Saudi streamer on Kick. Daily streams, high-energy challenges, gaming, and unforgettable nights. Your official hub for every platform, live stats, and clips.',
+        tags: ['Kick', 'Just Chatting', 'Gaming', 'Saudi'],
         defaultStreamTitle: 'CHECK OUT THE VODS | FOLLOW NOW',
         defaultCategory: 'Offline',
         footer: '© 2026 SCOVE عبدالرحمن. All Rights Reserved.',
-        poweredBy: 'POWERED BY SCOVE ERA • LEVEL ONE',
+        poweredBy: 'POWERED BY SCOVE ERA',
         watchLive: 'Watch Live', followX: 'Follow on X',
         subOnly: 'SUB ONLY', dropsEnabled: 'DROPS ENABLED', noTags: 'No tags',
         shareTitle: 'SCOVE عبدالرحمن — Stream Hub', shareText: 'Watch SCOVE (Abdulrahman) live on Kick ⚡', copied: 'Link copied!',
@@ -98,20 +97,20 @@ const TRANSLATIONS = {
         statsTitle: 'Stream Stats', statsSub: 'Live numbers from the SCOVE arena.',
         tiersTitle: 'Special alert tiers',
         theaterTitle: 'Live Theater', viewers: 'watching',
-        statsKick: 'Kick followers', statsPlatforms: 'Platforms', statsWhatsApp: 'WhatsApp', statsRole: 'Affiliation',
+        statsKick: 'Kick followers', statsPlatforms: 'Platforms', statsWhatsApp: 'WhatsApp', statsTwitch: 'Twitch followers',
         follow: 'Follow', open: 'Open', followers: 'followers',
     },
     ar: {
         status: 'بث مباشر الآن', statusOffline: 'غير متصل حالياً',
         headerTitle: 'مركز سكوف الرسمي',
-        eyebrow: 'ستريمر سعودي • إدارة لفل ون',
+        eyebrow: 'ستريمر سعودي • كيك',
         nameAr: 'SCOVE',
-        bio: 'SCOVE (عبدالرحمن) – ستريمر سعودي على كيك ومن إدارة لفل ون. بثوث يومية، تحديات حماسية، قيمنق وسهرات ما تنسى. هذا مركزك الرسمي: كل المنصات، كل الأرقام وكل اللقطات في مكان واحد.',
-        tags: ['لفل ون', 'Just Chatting', 'قيمنق', 'تحديات'],
+        bio: 'SCOVE (عبدالرحمن) – ستريمر سعودي على كيك. بثوث يومية، تحديات حماسية، قيمنق وسهرات ما تنسى. هذا مركزك الرسمي: كل المنصات، كل الأرقام وكل اللقطات في مكان واحد.',
+        tags: ['كيك', 'Just Chatting', 'قيمنق', 'تحديات'],
         defaultStreamTitle: 'تابع البثوث السابقة | تابعني الآن',
         defaultCategory: 'غير متصل',
         footer: '© 2026 SCOVE عبدالرحمن. جميع الحقوق محفوظة.',
-        poweredBy: 'بدعم من SCOVE ERA • LEVEL ONE',
+        poweredBy: 'بدعم من SCOVE ERA',
         watchLive: 'شاهد البث', followX: 'تابع على X',
         subOnly: 'للمشتركين فقط', dropsEnabled: 'الجوائز مفعلة', noTags: 'لا يوجد وسوم',
         shareTitle: 'SCOVE عبدالرحمن — مركز سكوف', shareText: 'شوف بث SCOVE عبدالرحمن المباشر على كيك ⚡', copied: 'تم نسخ الرابط!',
@@ -126,7 +125,7 @@ const TRANSLATIONS = {
         statsTitle: 'إحصائيات البث', statsSub: 'أرقام ساحة سكوف لحظة بلحظة.',
         tiersTitle: 'مستويات التنبيه الخاصة',
         theaterTitle: 'مسرح البث المباشر', viewers: 'مشاهد',
-        statsKick: 'متابع كيك', statsPlatforms: 'منصة رسمية', statsWhatsApp: 'قناة الواتساب', statsRole: 'الإدارة',
+        statsKick: 'متابع كيك', statsPlatforms: 'منصة رسمية', statsWhatsApp: 'قناة الواتساب', statsTwitch: 'متابع تويتش',
         follow: 'تابع', open: 'افتح', followers: 'متابع',
     }
 };
@@ -245,8 +244,8 @@ const SectionHeading: React.FC<{ no: string; title: string; sub?: string; en?: s
 
 const Marquee: React.FC<{ lang: Language }> = ({ lang }) => {
     const items = lang === 'ar'
-        ? ['SCOVE عبدالرحمن', 'إدارة لفل ون', 'بثوث أسطورية', 'تفاعل لا يتوقف', 'تحديات سكوف', 'سهرات كيك', 'LEVEL ONE']
-        : ['SCOVE ABDULRAHMAN', 'LEVEL ONE MANAGEMENT', 'EPIC STREAMS', 'NONSTOP HYPE', 'SAUDI STREAMER', 'SCOVE ERA', 'KICK LIVE'];
+        ? ['SCOVE عبدالرحمن', 'ستريمر سعودي', 'بثوث أسطورية', 'تفاعل لا يتوقف', 'تحديات سكوف', 'سهرات كيك', 'SCOVE ERA']
+        : ['SCOVE ABDULRAHMAN', 'SAUDI STREAMER', 'EPIC STREAMS', 'NONSTOP HYPE', 'SCOVE ERA', 'KICK LIVE', 'DAILY STREAMS'];
     const row = [...items, ...items];
     return (
         <div className="relative -mx-3 sm:-mx-4 md:-mx-8 overflow-hidden border-y border-[#FF1E42]/25 bg-black/65 backdrop-blur-md marquee-mask" dir="ltr" aria-hidden="true">
@@ -497,7 +496,7 @@ const SOCIAL_DESC_EN: Record<string, string> = {
     'المسرح الرئيسي والبث المباشر': 'Main stage & live stream',
     'قناة الواتساب • كل جديد': 'WhatsApp — all new first',
     'الأخبار والتحديثات أول بأول': 'News & updates first',
-    'مقر المجتمع • لفل ون': 'Community HQ • Level One',
+    'مقر المجتمع الرسمي': 'Official Community HQ',
     'متجر الدعم والتنبيهات الفورية': 'Official tip store & alerts',
     'قناة تويتش • البث المباشر': 'Twitch channel • live stream',
     'قناة سكوف': 'SCOVE Channel',
@@ -662,87 +661,6 @@ const AlertTiers: React.FC<{ title: string; note: string; lang: Language }> = ({
     );
 };
 
-const DonateGate: React.FC<{
-    lang: Language; title: string; titleEn?: string; url: string;
-    color: string; color2?: string; label: string;
-    markImg?: string; glyph?: string;
-    secure: string; cta: string; sub: string; wide?: boolean;
-}> = ({ lang, title, titleEn, url, color, color2, label, markImg, glyph = '$', secure, cta, sub, wide = false }) => {
-    const [hover, setHover] = useState(false);
-    const [busy, setBusy] = useState(false);
-    const go = (e: React.MouseEvent) => {
-        e.preventDefault(); if (busy) return; setBusy(true);
-        window.setTimeout(() => { window.open(url, '_blank', 'noopener,noreferrer'); window.setTimeout(() => setBusy(false), 600); }, 300);
-    };
-    const ctaBg = color2 ? `linear-gradient(135deg, ${color}, ${color2})` : `linear-gradient(135deg, #fff 0%, ${color} 60%, ${color})`;
-    const ctaColor = '#fff';
-    return (
-        <a href={url} onClick={go} onMouseEnter={() => setHover(true)} onMouseLeave={() => setHover(false)}
-            className="group relative block rounded-[28px] transition-transform duration-500 hover:-translate-y-1.5 active:translate-y-0 active:scale-[0.99]" aria-label={`${title} donation`}>
-            <div className="absolute -inset-2 rounded-[32px] blur-3xl pointer-events-none transition-opacity duration-700" style={{ background: `linear-gradient(150deg, ${color}44, ${color2 ? color2 + '33' : 'transparent'} 60%, transparent)`, opacity: hover ? 1 : 0.55 }} aria-hidden="true" />
-            <div className="card-sheen relative rounded-[28px] border border-[#FF1E42]/25 bg-[#0c080c]/90 backdrop-blur-2xl overflow-hidden transition-all duration-500 group-hover:border-[#FF1E42]/55 group-hover:shadow-[0_30px_80px_-20px_rgba(255,30,66,0.45)]">
-                <div className="absolute inset-0 pointer-events-none" style={{ background: `radial-gradient(420px circle at 85% -10%, ${color}26, transparent 65%), radial-gradient(320px circle at 0% 110%, ${color2 || color}1f, transparent 60%)` }} aria-hidden="true" />
-                <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-l from-transparent via-[#FF1E42]/60 to-transparent" aria-hidden="true" />
-                <div className={`relative p-4 sm:p-5 md:p-7 ${wide ? 'lg:flex lg:items-center lg:gap-6' : ''}`}>
-                    <div className={`flex items-center gap-3.5 sm:gap-4 ${wide ? 'lg:w-[40%] lg:shrink-0' : ''}`}>
-                        <span className={`relative ${wide ? 'w-[64px] h-[64px] sm:w-[76px] sm:h-[76px] lg:w-[88px] lg:h-[88px]' : 'w-[58px] h-[58px] sm:w-20 sm:h-20'} rounded-[20px] flex items-center justify-center shrink-0 overflow-hidden border border-[#FF1E42]/45 bg-black/60 transition-transform duration-500 group-hover:scale-110 group-hover:-rotate-3`}
-                            style={{ boxShadow: hover ? `0 18px 44px -12px ${color}aa, inset 0 1px 0 rgba(255,255,255,0.25)` : `0 12px 30px -12px ${color}77, inset 0 1px 0 rgba(255,255,255,0.15)` }}>
-                            {markImg
-                                ? <img src={markImg} alt={`${title} logo`} className="w-full h-full object-cover" loading="lazy" />
-                                : <span className="text-3xl font-black" style={{ color }}>{glyph}</span>}
-                            <span className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent pointer-events-none" />
-                        </span>
-                        <div className="min-w-0 flex-1 text-start">
-                            <div className="flex items-center gap-2 flex-wrap">
-                                <p className="text-[10px] font-black tracking-[0.3em] uppercase truncate" style={{ color: '#FF6B81' }}>{label}</p>
-                                <span className="inline-flex items-center gap-1.5 text-[9px] font-black tracking-[0.2em] px-2 py-1 rounded-full bg-black/55 border border-[#FF1E42]/35 text-white/75 backdrop-blur shrink-0">
-                                    <span className="w-1.5 h-1.5 rounded-full animate-pulse" style={{ background: color, boxShadow: `0 0 10px ${color}` }} />
-                                    {busy ? (lang === 'en' ? 'OPENING…' : 'جاري الفتح…') : 'LIVE'}
-                                </span>
-                            </div>
-                            <div className="flex items-center gap-2.5 flex-wrap mt-1.5">
-                                <h3 className={`font-black text-white tracking-tight leading-none ${wide ? 'text-[26px] sm:text-[32px] lg:text-[36px]' : 'text-[23px] sm:text-[30px] md:text-4xl'} break-words`} dir="auto">{title}</h3>
-                                {titleEn && (
-                                    <span dir="ltr" className="inline-flex items-center h-6 sm:h-7 px-2.5 rounded-lg bg-[#FF1E42]/12 border border-[#FF1E42]/40 text-[10px] sm:text-[11px] font-black tracking-[0.24em] text-[#FF8599] shadow-[inset_0_1px_0_rgba(255,255,255,0.12)]">
-                                        {titleEn}
-                                    </span>
-                                )}
-                            </div>
-                            <p className="text-[12px] text-white/55 font-medium mt-2 leading-relaxed">{sub}</p>
-                        </div>
-                    </div>
-                    <div className={`flex items-center gap-2 mt-4 ${wide ? 'lg:mt-0 lg:flex-1 lg:justify-center lg:flex-nowrap lg:gap-1.5' : 'flex-wrap'}`}>
-                        {[(lang === 'en' ? 'Instant alert' : 'تنبيه فوري'), (lang === 'en' ? 'On-screen name' : 'اسمك على الشاشة'), (lang === 'en' ? 'Chat shoutout' : 'شكر في الشات')].map((f) => (
-                            <span key={f} className={`inline-flex items-center gap-1.5 font-bold rounded-full bg-white/[0.05] border border-white/10 text-white/65 ${wide ? 'text-[10px] px-2.5 py-1.5 lg:text-[9.5px] lg:px-2 lg:py-1' : 'text-[10px] px-2.5 py-1.5'}`}>
-                                <svg className="w-3 h-3 shrink-0" style={{ color: '#FF4D6A' }} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3}><path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" /></svg>
-                                {f}
-                            </span>
-                        ))}
-                    </div>
-                    <div className={wide ? 'lg:w-[272px] lg:shrink-0' : ''}>
-                        <span className={`w-full min-h-[54px] inline-flex items-center justify-between gap-3 rounded-2xl ps-4 sm:ps-5 pe-2 py-2 font-black text-[13px] sm:text-sm transition-all duration-300 group-hover:brightness-110 ${wide ? 'mt-5 lg:mt-0' : 'mt-5'}`}
-                            style={{ background: ctaBg, color: ctaColor, boxShadow: hover ? `0 0 32px ${color}88, 0 16px 40px -12px ${color}66` : `0 12px 28px -12px ${color}66` }}>
-                            <span className="inline-flex items-center gap-2">
-                                {busy
-                                    ? <svg className="w-5 h-5 animate-spin" fill="none" viewBox="0 0 24 24"><circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" /><path className="opacity-90" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" /></svg>
-                                    : null}
-                                {cta}
-                            </span>
-                            <span className="w-11 h-11 rounded-xl bg-black/25 flex items-center justify-center transition-transform duration-300 group-hover:translate-x-1 rtl:group-hover:-translate-x-1 rtl:rotate-180">
-                                <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}><path strokeLinecap="round" strokeLinejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" /></svg>
-                            </span>
-                        </span>
-                        <p className="mt-3 flex items-center justify-center gap-1.5 text-[9px] font-bold tracking-[0.2em] text-white/40 uppercase">
-                            <svg className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}><path strokeLinecap="round" strokeLinejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" /></svg>
-                            {secure}
-                        </p>
-                    </div>
-                </div>
-            </div>
-        </a>
-    );
-};
-
 const SupportArena: React.FC<{ lang: Language }> = ({ lang }) => {
     const t = TRANSLATIONS[lang];
     return (
@@ -751,20 +669,7 @@ const SupportArena: React.FC<{ lang: Language }> = ({ lang }) => {
                 <div className="absolute -top-10 right-0 w-64 h-64 rounded-full bg-[#FF1E42]/15 blur-[90px] animate-aurora pointer-events-none" aria-hidden="true" />
                 <div className="absolute -bottom-10 left-0 w-72 h-72 rounded-full bg-[#7A091B]/20 blur-[100px] animate-aurora pointer-events-none" style={{ animationDelay: '-7s' }} aria-hidden="true" />
                 <div className="relative" dir={lang === 'ar' ? 'rtl' : 'ltr'}>
-                    <DonateGate
-                        lang={lang}
-                        wide
-                        title="دوكان"
-                        titleEn="DOKAN"
-                        url={DOKAN_URL}
-                        color="#FF1E42"
-                        color2="#7A091B"
-                        markImg={DOKAN_LOGO}
-                        label="DOKAN • OFFICIAL TIP STORE"
-                        secure={lang === 'en' ? 'SECURE • MADA & APPLE PAY' : 'آمن • مدى وآبل باي'}
-                        cta={lang === 'en' ? 'Donate via DOKAN' : 'ادعم عبر دوكان'}
-                        sub={lang === 'en' ? 'Official Dokan tip store — Mada • Apple Pay • live on-screen alert' : 'دكان الدعم الرسمي لـ SCOVE — مدى • آبل باي • تنبيه فوري على البث'}
-                    />
+                    <DokanCard lang={lang} />
                 </div>
             </div>
 
@@ -834,7 +739,7 @@ export default function App() {
         viewers: 0,
         title: '',
         category: '',
-        tags: ['Live', 'SCOVE', 'Level One'] as string[],
+        tags: ['Live', 'SCOVE', 'SCOVE ERA'] as string[],
     });
     const t = TRANSLATIONS[lang];
 
@@ -848,7 +753,7 @@ export default function App() {
                 viewers: liveNow ? (live.viewer_count || 0) : 0,
                 title: liveNow ? (live.session_title || live.title || 'SCOVE — عبدالرحمن') : '',
                 category: liveNow ? (live.categories?.[0]?.name || 'Just Chatting') : '',
-                tags: liveNow && live.tags ? live.tags.map((tg: any) => tg.name || tg) : ['Live', 'SCOVE', 'Level One'],
+                tags: liveNow && live.tags ? live.tags.map((tg: any) => tg.name || tg) : ['Live', 'SCOVE', 'SCOVE ERA'],
             });
             if (data) {
                 if (data.followers_count !== undefined) {
@@ -1007,7 +912,7 @@ export default function App() {
                                 {[
                                     { v: socialStats['KICK'] || '—', l: t.statsKick },
                                     { v: socialStats.WhatsApp, l: t.statsWhatsApp },
-                                    { v: 'LEVEL ONE', l: t.statsRole },
+                                    { v: socialStats['Twitch'] || '—', l: t.statsTwitch },
                                     { v: '🇸🇦 KSA', l: lang === 'ar' ? 'المملكة العربية السعودية' : 'Saudi Arabia' },
                                 ].map((s, i) => (
                                     <div key={i} className="px-2 sm:px-4 py-4 sm:py-5 text-center min-w-0">

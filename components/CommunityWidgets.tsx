@@ -74,7 +74,7 @@ interface XLive {
 const X_FALLBACK: XLive = {
    name: 'SCOVE | عبدالرحمن',
    handle: X_HANDLE,
-   bio: 'ستريمر سعودي على كيك ومن إدارة لفل ون — بثوث يومية، تحديات وسهرات ما تنسى.',
+   bio: 'ستريمر سعودي على كيك — بثوث يومية، تحديات وسهرات ما تنسى.',
    location: '',
    joined: '',
    website: 'kick.com/scove1',
@@ -459,7 +459,7 @@ export const DiscordWidget: React.FC<CommunityWidgetsProps> = ({ lang }) => {
    const features = [
       { ar: 'غرف صوتية', en: 'Voice rooms', d: 'M12 18.5a6.5 6.5 0 100-13 6.5 6.5 0 000 13zM12 2a10 10 0 100 20 10 10 0 000-20z' },
       { ar: 'تنبيهات البث', en: 'Stream alerts', d: 'M15 17h5l-1.4-1.4A2 2 0 0118 14.2V11a6 6 0 00-4-5.7V5a2 2 0 10-4 0v.3A6 6 0 006 11v3.2c0 .5-.2 1-.6 1.4L4 17h5m6 0a3 3 0 11-6 0' },
-      { ar: 'فعاليات لفل ون', en: 'Level One events', d: 'M12 3l2.6 5.3 5.9.9-4.3 4.2 1 5.9L12 16.5 6.8 19.3l1-5.9L3.5 9.2l5.9-.9L12 3z' },
+      { ar: 'فعاليات سكوف', en: 'SCOVE events', d: 'M12 3l2.6 5.3 5.9.9-4.3 4.2 1 5.9L12 16.5 6.8 19.3l1-5.9L3.5 9.2l5.9-.9L12 3z' },
       { ar: 'دعم مباشر', en: 'Direct support', d: 'M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2v10z' },
    ];
 
